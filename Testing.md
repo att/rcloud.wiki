@@ -7,6 +7,8 @@ Sample implementation is put up on https://github.com/goingkilo/cloudydtests
 Sample code launches browser, logs in into rcloud via github ( prompting user for id/password),
 then enters token R code sample in Rcloud. This is in Java
 
+Python APIs for the webdriver are at http://selenium-python.readthedocs.org/en/latest/api.html  
+  
 Individual test cases need to be in Qunit 
  
 Jenkins is a possible candidate for the CI server
