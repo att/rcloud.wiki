@@ -3,7 +3,7 @@ Selenium provides an IDE with macro-like features, but this is supported for Fir
 Selenium provides APIs to work via code, and Chromium project has a webdriver for Chrome.  
 APIs are available in Java,Javascript and Python.  
   
-Sample implementation is put up on https://github.com/goingkilo/cloudydtests
+Sample implementation is put up on https://github.com/goingkilo/cloudydtests  
 Sample code launches browser, logs in into rcloud via github ( prompting user for id/password),
 then enters token R code sample in Rcloud. This is in Java
 
