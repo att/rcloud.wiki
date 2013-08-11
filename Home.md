@@ -1,7 +1,8 @@
-## Welcome to the RCloud wiki!
+## Configuration
 
-Most important information is already in the [README](/cscheid/rcloud/blob/master/README.md).
-
-Other pages:
-
+* Most important information is in the [README](/cscheid/rcloud/blob/master/README.md).
 * [[rcloud.conf]]
+
+## Other
+
+[[Similar Tools]]
