@@ -8,4 +8,15 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Exec.auth:` execution authentication method. If set, additional authentication is performed for the execution environment and the user of the session can be switched accordingly (see below). Currently supported value is only `pem` which uses PEM (pluggable authentication modules - either Linux-PEM or OpenPEM is supported) to authenticate as a used of the rcloud machine.
 * `Exec.match.user:` if set to `login` then the execution environment switches the user according to the execution authentication result. Note that the `Rserve` instance must be run as root for this to work.
 * `Http.User:` user-id to switch to when serving HTTP/HTTPS requests through `Rserve`. Again, only meaningful when `Rserve` is run with elevated privileges.
-* `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defailts to `/welcome.html`
+* `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defaults to `/welcome.html`
+* `Preload.Data:` comma separated list of RData files to load on startup
+* `Locale:` locale to use for running R sessions (defaults to `en_US.UTF-8`). Note that we only test UTF-8 locales.
+* `cURL:CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
+
+The following settings establish link to the notebook store on GitHub:
+
+* `github.client.id`: client ID (mandatory!)
+* `github.client.secret`: client secret (mandatory!)
+* `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
+* `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
+
