@@ -1,6 +1,6 @@
-RCloud is configured using a few configuration files: `rserve.conf` for the Rserve configuration, a minimal `rserve.R` to bootstrap the server R instance and `rcloud.conf` which configures RCloud-specific behavior. Ideally, we would like to have just one file, but we're not there yet.
+RCloud is configured using a few configuration files: `rserve.conf` for the Rserve configuration and `rcloud.conf` which configures RCloud-specific behavior. Ideally, we would like to have just one file, but we're not there yet.
 
-`rcloud.conf` is a relatively young feature (`gist-notebooks` branch only) and it allows arbitrary settings to be loaded into the `.rc.conf` configuration environment. Currently the file is in DCF (Debian Control File) format which is essentially `Key: value` ASCII file (this is for our convenience as R has `read.dcf`). The following settings are currently acted upon in the `gist-notebooks` branch (the current development branch):
+`rcloud.conf` allows arbitrary settings to be loaded into the `.rc.conf` configuration environment. Currently the file is in DCF (Debian Control File) format which is essentially `Key: value` ASCII file (this is for our convenience as R has `read.dcf`). The following settings are currently acted upon in the latest version of RCloud:
 
 * `Host:` specifies the FQDN of the host running this instance. RCloud attempts to auto-detect this setting if not set
 * `Cookie.Domain:` domain to use for setting cookies (defaults to `Host` if not set)
