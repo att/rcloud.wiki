@@ -8,4 +8,4 @@
 
 [[Similar Tools]]
 
-[[IcedCoffeeScript]](http://maxtaco.github.io/coffee-script/), for when you look at the continuation hell we're creating on the javascript side of RCloud and decide that it's painful enough to warrant switching to a language with await/defer.
+[IcedCoffeeScript](http://maxtaco.github.io/coffee-script/), for when you look at the continuation hell we're creating on the javascript side of RCloud and decide that it's painful enough to warrant switching to a language with await/defer.
