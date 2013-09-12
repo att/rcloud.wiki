@@ -12,6 +12,8 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Preload.Data:` comma separated list of RData files to load on startup
 * `Locale:` locale to use for running R sessions (defaults to `en_US.UTF-8`). Note that we only test UTF-8 locales.
 * `cURL:CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
+* `rcs.engine:` back-end to use for RCloud Storage (RCS) which holds global state of an RCloud deployment. If not specified, flat-files are used which only works reliably in a single-user setting. For distributed deployment, `redis` engine is preferred.
+* `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS (applies only when `rcs.engine: redis` is used)
 
 The following settings establish link to the notebook store on GitHub:
 
