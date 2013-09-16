@@ -2,7 +2,7 @@
 
 * Most important information is in the [README](/cscheid/rcloud/blob/master/README.md).
 * [[rcloud.conf]]
-* Detailed installation overview is present [here](Detailed-Installation-Overview)
+* Detailed installation overview is present [here](https://github.com/cscheid/rcloud/wiki/Detailed-Installation-Overview)
 
 ## Other
 
