@@ -4,8 +4,10 @@
 * [[rcloud.conf]]
 * Detailed installation overview is present [here](https://github.com/cscheid/rcloud/wiki/Detailed-Installation-Overview)
 
+## Need help?
+
+You can file a Github issue, or try to find us at irc.freenode.net on #rcloud-dev. If no one is answer, leave your question anyway, we'll get to it when we can.
+
 ## Other
 
 [[Similar Tools]]
-
-[IcedCoffeeScript](http://maxtaco.github.io/coffee-script/), for when you look at the continuation hell we're creating on the javascript side of RCloud and decide that it's painful enough to warrant switching to a language with await/defer.
