@@ -7,6 +7,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Session.Server:` URL to the session server if the sessions server is to be used instead of flat files. Note that some features such as execution authentication requires a session server.
 * `Exec.auth:` execution authentication method. If set, additional authentication is performed for the execution environment and the user of the session can be switched accordingly (see below). Currently supported value is only `pem` which uses PEM (pluggable authentication modules - either Linux-PEM or OpenPEM is supported) to authenticate as a used of the rcloud machine.
 * `Exec.match.user:` if set to `login` then the execution environment switches the user according to the execution authentication result. Note that the `Rserve` instance must be run as root for this to work.
+* `Exec.anon.user:` if set, anonymous users (i.e. those without GitHub credentials) will be allowed in `Exec.auth` mode and will switch to the given execution user. If `Exec.auth` is enabled and this option is not set, then anonymous access is denied.
 * `Http.User:` user-id to switch to when serving HTTP/HTTPS requests through `Rserve`. Again, only meaningful when `Rserve` is run with elevated privileges.
 * `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defaults to `/welcome.html`
 * `Preload.Data:` comma separated list of RData files to load on startup
@@ -21,4 +22,4 @@ The following settings establish link to the notebook store on GitHub:
 * `github.client.secret`: client secret (mandatory!)
 * `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
 * `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
-
+* `github.user.whitelist`: if set, only users in this list (`,` separated, no spaces) will be allowed to login
