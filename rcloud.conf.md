@@ -3,7 +3,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 `rcloud.conf` allows arbitrary settings to be loaded into the `.rc.conf` configuration environment. Currently the file is in DCF (Debian Control File) format which is essentially `Key: value` ASCII file (this is for our convenience as R has `read.dcf`). The following settings are currently acted upon in the latest version of RCloud:
 
 * `Host:` specifies the FQDN of the host running this instance. RCloud attempts to auto-detect this setting if not set
-* `Cookie.Domain:` domain to use for setting cookies (defaults to `Host` if not set)
+* `Cookie.Domain:` domain to use for setting cookies (defaults to `Host:` if not set)
 * `Session.Server:` URL to the session server if the sessions server is to be used instead of flat files. Note that some features such as execution authentication requires a session server.
 * `Exec.auth:` execution authentication method. If set, additional authentication is performed for the execution environment and the user of the session can be switched accordingly (see below). Currently supported value is only `pem` which uses PEM (pluggable authentication modules - either Linux-PEM or OpenPEM is supported) to authenticate as a used of the rcloud machine.
 * `Exec.match.user:` if set to `login` then the execution environment switches the user according to the execution authentication result. Note that the `Rserve` instance must be run as root for this to work.
@@ -12,7 +12,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defaults to `/welcome.html`
 * `Preload.Data:` comma separated list of RData files to load on startup
 * `Locale:` locale to use for running R sessions (defaults to `en_US.UTF-8`). Note that we only test UTF-8 locales.
-* `cURL:CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
+* `cURL.CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
 * `rcs.engine:` back-end to use for RCloud Storage (RCS) which holds global state of an RCloud deployment. If not specified, flat-files are used which only works reliably in a single-user setting. For distributed deployment, `redis` engine is preferred.
 * `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS. Defaults to `localhost:6379` (applies only when `rcs.engine: redis` is used)
 
