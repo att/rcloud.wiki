@@ -16,10 +16,12 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `rcs.engine:` back-end to use for RCloud Storage (RCS) which holds global state of an RCloud deployment. If not specified, flat-files are used which only works reliably in a single-user setting. For distributed deployment, `redis` engine is preferred.
 * `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS. Defaults to `localhost:6379` (applies only when `rcs.engine: redis` is used)
 
-The following settings establish link to the notebook store on GitHub:
+The following settings establish link to the notebook store on GitHub and/or other content:
 
 * `github.client.id`: client ID (mandatory!)
 * `github.client.secret`: client secret (mandatory!)
 * `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
 * `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
 * `github.user.whitelist`: if set, only users in this list (`,` separated, no spaces) will be allowed to login
+
+* `gist.deployment.stash`: if set, then this RCloud installation will be static (read-only) and use the supplied stash name as the source for all notebooks. This is used for deployments of services baed on RCloud without the need for a GitHub instance. Do NOT set for regular RCloud deployments.
