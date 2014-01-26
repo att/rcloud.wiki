@@ -10,6 +10,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Exec.anon.user:` if set, anonymous users (i.e. those without GitHub credentials) will be allowed in `Exec.auth` mode and will switch to the given execution user. If `Exec.auth` is enabled and this option is not set, then anonymous access is denied.
 * `Http.User:` user-id to switch to when serving HTTP/HTTPS requests through `Rserve`. Again, only meaningful when `Rserve` is run with elevated privileges.
 * `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defaults to `/welcome.html`
+* `Goodbye.page:` URL (can be relative) that will be loaded after RCloud logout. Defaults to `/goodbye.R`
 * `Preload.Data:` comma separated list of RData files to load on startup
 * `Locale:` locale to use for running R sessions (defaults to `en_US.UTF-8`). Note that we only test UTF-8 locales.
 * `cURL.CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
