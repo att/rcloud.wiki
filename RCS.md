@@ -25,3 +25,26 @@ Invalid keys currently used - should be probably deprecated and replaced by 1.0 
  *  `notebook/<notebook-id>/starcount` - star counter
  *  `notebook/<notebook-id>/stars/<user>` - user starred a notebook
 
+### Proposed RCloud 1.0 keys
+
+See #351.  As noted above, rename `notebook/<notebook-id>/*` to `.notebook/<notebook-id>/*`
+
+Remove `<user>/system/config.json` and unpack the data.  Idea being that changes to notebook lists and configuration can have finer granularity so that two browser windows editing will not clobber each others' state.
+ * `<user>/system/config/notebooks/<notebook-id>` - if present, set to `1` indicating the user hasn't removed the notebook and has the notebook in `All Notebooks`.  (I.e. it was in `all_books` of `config.json` before.)
+ * metadata in `interests` and `all_books` is moved to 
+   * `.notebook/<notebook-id>/username` - owner
+   * `.notebook/<notebook-id>/description` - name of notebook
+   * `.notebook/<notebook-id>/last_commit` - last modified timestamp
+   * `.notebook/<notebook-id>/visibility` - `public` (default) or `private`, whether other users can see the notebook in `All Notebooks`
+ * `interests` is now redundant with `.notebook/*/stars/<user>` and `get.my.starred.notebooks`: removed.
+ * `<user>/system/config/current` - current open notebook
+   * `<user>/system/config/current/notebook` - notebook id
+   * `<user>/system/config/current/version` - notebook version (commit hash)
+ * `<user>/system/config/recent/*` - recently opened notebooks, `<notebook-id> = <timestamp>`
+ * `<user>/system/config/nextwork` - next number for "New Notebook"
+ * add glorious per-user options to `<user>/system/config/*, e.g.: 
+   * sidebar state
+   * syntax highlighting colors
+   * "Show Source" checkbox state
+   * autosave
+
