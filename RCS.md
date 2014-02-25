@@ -27,7 +27,7 @@ Invalid keys currently used - should be probably deprecated and replaced by 1.0 
 
 ### Proposed RCloud 1.0 keys
 
-See #351.  As noted above, rename `notebook/<notebook-id>/*` to `.notebook/<notebook-id>/*`
+See [#351](https://github.com/att/rcloud/issues/351).  As noted above, rename `notebook/<notebook-id>/*` to `.notebook/<notebook-id>/*`
 
 Remove `<user>/system/config.json` and unpack the data.  Idea being that changes to notebook lists and configuration can have finer granularity so that two browser windows editing will not clobber each others' state.
  * `<user>/system/config/notebooks/<notebook-id>` - if present, set to `1` indicating the user hasn't removed the notebook and has the notebook in `All Notebooks`.  (I.e. it was in `all_books` of `config.json` before.)
