@@ -79,11 +79,11 @@ Alternatively, you can set `Host:` instead with the same effect.
     
 Remember the new application you created on github? Well, now it's time for rcloud to know about the github application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
 
-github.client.id: your.20.character.client.id
-github.client.secret: your.40.character.client.secret
-github.base.url: https://github.com/
-github.api.url: https://api.github.com/
-github.gist.url: https://gist.github.com/
+    github.client.id: your.20.character.client.id
+    github.client.secret: your.40.character.client.secret
+    github.base.url: https://github.com/
+    github.api.url: https://api.github.com/
+    github.gist.url: https://gist.github.com/
 
 The third and fourth lines are the base URL of the github website and
 the entry point for the github API (these might differ in
