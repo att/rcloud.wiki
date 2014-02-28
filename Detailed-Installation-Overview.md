@@ -75,18 +75,15 @@ If you have trouble with authentication, make sure your hostname is FQDN (fully 
 
 Alternatively, you can set `Host:` instead with the same effect.
 
-##### b. Setting up conf/github_info.txt
-
-We provide a sample file in the distribution. To create a file, please do
+##### b. Setting up github
     
-    $ mv conf/github_info.txt.sample conf/github_info.txt
-    
-Remember the new application you created on github? Well, now it's time for rcloud to know about the github application. Please edit the file `conf/github_info.txt` and modify the contents. If you're using github.com, then your file will look like this: 
+Remember the new application you created on github? Well, now it's time for rcloud to know about the github application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
 
-    your.20.character.client.id
-    your.40.character.client.secret
-    https://github.com/
-    https://api.github.com/
+github.client.id: your.20.character.client.id
+github.client.secret: your.40.character.client.secret
+github.base.url: https://github.com/
+github.api.url: https://api.github.com/
+github.gist.url: https://gist.github.com/
 
 The third and fourth lines are the base URL of the github website and
 the entry point for the github API (these might differ in
