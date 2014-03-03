@@ -37,7 +37,7 @@ Remove `<user>/system/config.json` and unpack the data.  Idea being that changes
    * `.notebook/<notebook-id>/username` - owner
    * `.notebook/<notebook-id>/description` - name of notebook
    * `.notebook/<notebook-id>/last_commit` - last modified timestamp
-   * `.notebook/<notebook-id>/visibility` - `public` (default) or `private`, whether other users can see the notebook in `All Notebooks`
+   * `.notebook/<notebook-id>/visible` - boolean, whether other users can see the notebook in `All Notebooks`
  * `interests` is now redundant with `.notebook/*/stars/<user>` and `get.my.starred.notebooks`: removed.
  * `<user>/system/config/current` - current open notebook
    * `<user>/system/config/current/notebook` - notebook id
