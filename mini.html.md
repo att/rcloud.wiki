@@ -17,3 +17,6 @@ The current proof of concept is `mini.html` which wokrs as follows:
 
 There is currently no error handling.
 
+The rationale is that the notebook can pass arbitrary functions that are converted to JS promises automatically and can be called from any subsequent JS code. The special case of `run` allows sort of on-load callback into R to proceed in a fully initialized session. The `body` element allows content-generating notebook, very much like `notebook.R`.
+
+The difference between `mini,html` and`notebook.R` is that the latter merely delivers HTML, while the former can also register callbacks and has a fully functional RCloud session available.
