@@ -1,3 +1,7 @@
+# WARNING
+
+**This page is not kept up-to-date with current RCloud releases! Please see the README in the soruces for the canonical installation instructions and refer to this file only for added detail to what is mentioned in the README. If you encounter conflicting information, README wins.**
+
 # Introduction
 
 RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/cscheid/rcloud/issues/new).
