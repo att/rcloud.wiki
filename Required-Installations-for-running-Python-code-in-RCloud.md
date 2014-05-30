@@ -14,7 +14,7 @@ There are two levels of support - embedding Python in the R session and using Py
 
      install.packages("rpython2",,"http://rforge.net/",type="source")
 
-After installation if you want to run rpython2 commands in RCloud, create an R cell and attach the rpython pacakge using `library(rpython2)`. Following this, you can run the rpython code in an R cell. 
+After installation if you want to run rpython2 commands in RCloud, create an R cell and attach the rpython package using `library(rpython2)`. Following this, you can run the rpython code in an R cell. 
 
 If you want full Python cell support available in the development version of RCloud, you will also need IPython installed as follows:
 
