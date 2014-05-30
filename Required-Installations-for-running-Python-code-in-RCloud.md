@@ -47,6 +47,7 @@ If you want to use latest manually compiled IPython, use `pip` *instead* of the 
 Re-start RCloud create a Python cell and type some Python program. It should be executed successfully.
 
 We can't really cover all the possible dependencies.  Some other dependencies that helped on OSX include:
+
     brew install pkg-config
     brew install freetype
     pip install pyzmq
