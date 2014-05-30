@@ -10,6 +10,9 @@ There are two levels of support - embedding Python in the R session and using Py
 
     sudo apt-get install python-dev
 
+  On OSX that's
+    brew install python
+
   Then in R console, type the following
 
      install.packages("rpython2",,"http://rforge.net/",type="source")
@@ -39,6 +42,12 @@ Older Ubuntu versions come with IPython that is too old to use, so you have to u
 
 If you want to use latest manually compiled IPython, use `pip` *instead* of the above Ubuntu instructions:
 
-    sudo pip install ipython
+    pip install ipython
 
 Re-start RCloud create a Python cell and type some Python program. It should be executed successfully.
+
+We can't really cover all the possible dependencies.  Some other dependencies that helped on OSX include:
+    brew install pkg-config
+    brew install freetype
+    pip install pyzmq
+    pip install matplotlib
