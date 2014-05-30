@@ -10,7 +10,7 @@
 
 After installation if you want to run rpython2 commands in RCloud, create an R cell and attach the rpython pacakge using `library(rpython2)`. Following this, you can run the rpython code in an R cell. 
 
-If you want full Python cell support in RCloud, you will also need IPython installed as follows:
+If you want full Python cell support available in the development version of RCloud, you will also need IPython installed as follows:
 
 **Installing IPython (for Ubuntu 14.04)**
 
