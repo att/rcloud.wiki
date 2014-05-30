@@ -1,3 +1,9 @@
+## RCloud Python support
+
+There are two levels of support - embedding Python in the R session and using Python cells in notebook. The latter requires the former.
+
+### Installing rpython2
+
 **Installing rpython2 (R package to embed Python) package**
 
   Make sure you have Python development files. On Ubuntu that is achieved by
@@ -12,7 +18,7 @@ After installation if you want to run rpython2 commands in RCloud, create an R c
 
 If you want full Python cell support available in the development version of RCloud, you will also need IPython installed as follows:
 
-## Installing IPython
+### Installing IPython
 
 **Installing IPython (for Ubuntu 14.04)**
 
