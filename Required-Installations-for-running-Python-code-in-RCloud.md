@@ -24,7 +24,7 @@ If you want full Python cell support available in the development version of RCl
 
     sudo apt-get install python-dev python-zmq python-matplotlib ipython
 
-**Installing IPython (for Ubuntu 13.04)**
+**Installing IPython (for Ubuntu 12.04-13.10)**
 
 Older Ubuntu versions come with IPython that is too old to use, so you have to use a PPA to install a  more recent version:
 
@@ -32,6 +32,8 @@ Older Ubuntu versions come with IPython that is too old to use, so you have to u
     sudo add-apt-repository ppa:jtaylor/ipython
     sudo apt-get update 
     sudo apt-get install ipython
+
+(Note: for Ubuntu 14.04 you can use the same PPA as well to get IPython 2.x which is not required but more recent).
 
 **Installing via pip**
 
