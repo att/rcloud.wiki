@@ -12,6 +12,8 @@ After installation if you want to run rpython2 commands in RCloud, create an R c
 
 If you want full Python cell support available in the development version of RCloud, you will also need IPython installed as follows:
 
+## Installing IPython
+
 **Installing IPython (for Ubuntu 14.04)**
 
     sudo apt-get install python-dev python-zmq python-matplotlib ipython
