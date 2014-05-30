@@ -35,7 +35,7 @@ Older Ubuntu versions come with IPython that is too old to use, so you have to u
 
 **Installing via pip**
 
-If you want to use latest manually compiled IPython, use `pip`
+If you want to use latest manually compiled IPython, use `pip` *instead* of the above Ubuntu instructions:
 
     sudo pip install ipython
 
