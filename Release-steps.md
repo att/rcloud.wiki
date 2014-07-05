@@ -9,4 +9,7 @@ Because I always forget something...
 6. `git push` from `master` and `develop`
 7. `git push --tags`
 
-Note: we shouldn't maintain different versions of different files in different branches (except for `VERSION` itself).  So, in particular, `NEWS.md` should just mention what version each feature/fix is targeted for, not what branch it was committed to.
+Notes: 
+
+- We shouldn't maintain different versions of different files in different branches (except for `VERSION` itself).  So, in particular, `NEWS.md` should just mention what version each feature/fix is targeted for, not what branch it was committed to.
+- Everything that gets committed to the release branch will get merged both to `master` and `develop`. In principle, `master` should always cleanly merge to `develop` (except for `VERSION`).
