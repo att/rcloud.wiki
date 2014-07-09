@@ -4,7 +4,7 @@ This wiki discussed API for a webpage to create an RCloud session and call a not
 
 ## mini.html
 
-The current proof of concept is `mini.html` which wokrs as follows:
+The current proof of concept is `mini.html` which works as follows:
 
   * load minimal RCloud JS dependencies
   * define `onLoad` function that does the following:
