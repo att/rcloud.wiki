@@ -1,11 +1,11 @@
 Because I always forget something...
 
 1. Update `NEWS.md`
-2. `git flow release start N.N`  (or `hotfix`)
+2. `git flow release start N.N`  (or `git flow hotfix start N.N`)
 3. Update `VERSION` in the release branch to the current release version
 3. Update `VERSION` in the develop branch to the next release version +'-devel'
 4. Fix, fix...
-5. `git flow release finish N.N`
+5. `git flow release finish N.N`  (or `git flow hotfix finish N.N`)
 6. `git push` from `master` and `develop`
 7. `git push --tags`
 
