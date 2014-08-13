@@ -20,10 +20,20 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
+* `gist.backend`: package providing back-end for the notebook store. RCloud includes `githubgist` which uses GitHub Gist API and `gitgist` which uses local GIT repositories. `githubgist` is currently the default but it may change in the future, so it is recommended to specify it explicitly.
+
+Different back-ends have different options that can be used. The following settings are used by the `githubgist` backend:
+
 * `github.client.id`: client ID (mandatory!)
 * `github.client.secret`: client secret (mandatory!)
 * `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
 * `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
 * `github.user.whitelist`: if set, only users in this list (`,` separated, no spaces) will be allowed to login
+
+The `gitgist` backend uses teh following settings::
+
+* `gist.git.root`: path to the GIT storage root (mandatory, typically `${ROOT}/data/gists`)
+
+Legacy:
 
 * `gist.deployment.stash`: if set, then this RCloud installation will be static (read-only) and use the supplied stash name as the source for all notebooks. This is used for deployments of services based on RCloud without the need for a GitHub instance. Do NOT set for regular RCloud deployments. The stash must be previously loaded into RCS for this to work. You can safely ignore this setting if you don't know about stashes.
