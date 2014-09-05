@@ -1,0 +1,16 @@
+Because I always forget something...
+
+1. Update `NEWS.md`
+1. Check if `scripts/mkdist.sh` and `scripts/bootstrapR.sh` still work
+2. `git flow release start N.N`  (or `git flow hotfix start N.N`)
+3. Update `VERSION` in the release branch to the current release version
+3. Update `VERSION` in the develop branch to the next release version +'-devel'
+4. Fix, fix...
+5. `git flow release finish N.N`  (or `git flow hotfix finish N.N`)
+6. `git push` from `master` and `develop`
+7. `git push --tags`
+
+Notes: 
+
+- We shouldn't maintain different versions of different files in different branches (except for `VERSION` itself).  So, in particular, `NEWS.md` should just mention what version each feature/fix is targeted for, not what branch it was committed to.
+- Everything that gets committed to the release branch will get merged both to `master` and `develop`. In principle, `master` should always cleanly merge to `develop` (except for `VERSION`).
