@@ -34,6 +34,10 @@ The `gitgist` backend uses teh following settings::
 
 * `gist.git.root`: path to the GIT storage root (mandatory, typically `${ROOT}/data/gists`)
 
+Other:
+
+* `python.extra.libs`: colon-spearated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled)
+
 Legacy:
 
 * `gist.deployment.stash`: if set, then this RCloud installation will be static (read-only) and use the supplied stash name as the source for all notebooks. This is used for deployments of services based on RCloud without the need for a GitHub instance. Do NOT set for regular RCloud deployments. The stash must be previously loaded into RCS for this to work. You can safely ignore this setting if you don't know about stashes.
