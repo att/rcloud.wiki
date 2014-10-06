@@ -36,7 +36,7 @@ The `gitgist` backend uses teh following settings::
 
 Other:
 
-* `python.extra.libs`: colon-spearated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled)
+* `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled)
 
 Legacy:
 
