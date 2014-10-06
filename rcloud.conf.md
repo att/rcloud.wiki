@@ -20,7 +20,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
-* `gist.backend`: package providing back-end for the notebook store. RCloud includes `githubgist` which uses GitHub Gist API and `gitgist` which uses local GIT repositories. `githubgist` is currently the default but it may change in the future, so it is recommended to specify it explicitly.
+* `gist.backend`: package providing back-end for the notebook store. RCloud includes `githubgist` which uses GitHub Gist API and `gitgist` which uses local GIT repositories. `githubgist` is currently the default but it may change in the future, so it is recommended to specify it explicitly. (since RCloud 1.2)
 
 Different back-ends have different options that can be used. The following settings are used by the `githubgist` backend:
 
@@ -30,13 +30,13 @@ Different back-ends have different options that can be used. The following setti
 * `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
 * `github.user.whitelist`: if set, only users in this list (`,` separated, no spaces) will be allowed to login
 
-The `gitgist` backend uses teh following settings::
+The `gitgist` backend uses the following settings::
 
 * `gist.git.root`: path to the GIT storage root (mandatory, typically `${ROOT}/data/gists`)
 
 Other:
 
-* `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled)
+* `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled; since RCloud 1.2)
 
 Legacy:
 
