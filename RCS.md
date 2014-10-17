@@ -42,8 +42,4 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
    * `<user>/system/config/notebooks/*` - all non-deleted notebooks of a user
    * `<user>/system/config/recent/*` - recently opened notebooks, `<notebook-id> = <timestamp>`
    * `<user>/system/config/ui/collapse-*` - collapse state of side panels
-   * sidebar state
-   * syntax highlighting colors
-   * "Show Source" checkbox state
-   * autosave
  * `.allusers/system/config/*` - options for all users
