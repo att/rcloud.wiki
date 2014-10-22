@@ -42,6 +42,6 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
    * `<user>/system/config/notebooks/*` - all non-deleted notebooks of a user
    * `<user>/system/config/recent/*` - recently opened notebooks, `<notebook-id> = <timestamp>`
    * `<user>/system/config/ui/collapse-*` - collapse state of side panels
-   * `<user>/system/config/addons` - RCloud libraries to load for user with each session
+   * `<user>/system/config/addons` - vector of RCloud libraries to load for user with each session
  * `.allusers/system/config/*` - options for all users
-   * `<user>/system/config/addons` - RCloud libraries to load for all users with each session
+   * `<user>/system/config/addons` - vector of RCloud libraries to load for all users with each session
