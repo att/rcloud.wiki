@@ -44,7 +44,7 @@ Upgrade to R 3.0, if you already have it. It'll make your life easier, we promis
 
 The source code available in the github repository, and you can dowload it, extract it, and change folder using
     
-    $ wget https://github.com/cscheid/rcloud/archive/master.zip; unzip master.zip; cd rcloud-master
+    $ wget https://github.com/att/rcloud/tree/master; unzip master.zip; cd rcloud-master
 
 #### 5. Setting up a github application
 
