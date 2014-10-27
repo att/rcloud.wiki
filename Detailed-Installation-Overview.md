@@ -21,7 +21,7 @@ RCloud requires R packages Cairo, httr which depend on the following system depe
 
 If you are using other Linux systems, the names for the development headers might vary. Please lookup the corresponding names and install them. On Ubuntu, you can simply do
     
-    $ sudo apt-get install libxt-dev libcurl4-openssl-dev libcairo2-dev libcurl4-gnutls-dev
+    $ sudo apt-get install libxt-dev libcurl4-openssl-dev libcairo2-dev
     
 to install all system dependencies.
 
