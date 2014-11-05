@@ -1,7 +1,7 @@
 Because I always forget something...
 
 1. Update `NEWS.md`
-1. Check if `scripts/bootstrapR.sh --mk-dist` and `scripts/bootstrapR.sh` still work
+1. Check if `scripts/bootstrapR.sh` works, also with `--mk-dist`
 2. `git flow release start N.N`  (or `git flow hotfix start N.N`)
 3. Update `VERSION` in the release branch to the current release version
 3. Update `VERSION` in the develop branch to the next release version +'-devel'
