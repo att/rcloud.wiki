@@ -45,3 +45,4 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
    * `<user>/system/config/addons` - vector of RCloud libraries to load for user with each session
  * `.allusers/system/config/*` - options for all users
    * `.allusers/system/config/addons` - vector of RCloud libraries to load for all users with each session
+   * `.allusers/system/config/featured_users` - vector of users to populate RCloud Sample Notebooks
