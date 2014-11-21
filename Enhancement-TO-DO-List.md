@@ -2,7 +2,7 @@
 
 ## Amazon Friendly RCloud
 
-- [x] Find the API for obtaining EC2 public address and other metadata
+- [x] Find the API for obtaining EC2 public address and other metadata (Detect from build script if its a AWS env)
 - [ ] Create a management page for configuring rcloud.conf when not present with EC2 Public Key Auth
 - [ ] Allow RCloud to start without rcloud.conf and redirect to the configuration management page
 - [ ] Add build script in boot script sequence of EC2
