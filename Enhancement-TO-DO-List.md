@@ -1,5 +1,11 @@
 # TO DO
 
+## High Priority
+- [ ] Secure Redis with AUTH ???
+
+## Session Key Server
+- [ ] Java Clients for KRB, Radius, PAM using JAAS maybe ???
+
 ## Amazon Friendly RCloud
 
 - [x] Find the API for obtaining EC2 public address and other metadata (Detect from build script if its a AWS env)
@@ -25,3 +31,5 @@
 - [ ] Build aptitude friendly project for configure and make of RCloud as an application
 - [ ] Find out what it takes to publish in Ubuntu Universe Rep.
 
+## Logs
+- [ ] Introduce more logging metrics for runtime profiling
