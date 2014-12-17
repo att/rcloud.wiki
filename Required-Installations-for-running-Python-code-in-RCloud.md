@@ -50,7 +50,7 @@ Use "--enable-shared" while configuring python make
 
     Note /usr/local/lib is where libpython2.7.so.1.0 is to be found after Python 2.7 alternative install. It is what --prefix flag indicates while making python 2.7
 
-        echo "/usr/local/lib" >> /etc/ld.so.conf
+        echo "/usr/local/lib" >> /etc/ld.so.conf/python2.7.conf
         ldconfig
         R -e 'install.packages("rpython2",,"http://rforge.net/",type="source")'
 
