@@ -1,7 +1,7 @@
 # TO DO
 
 ## High Priority
-- [ ] Secure Redis with AUTH ???
+- [X] Secure Redis with AUTH ???
 
 ## Session Key Server
 - [ ] Java Clients for KRB, Radius, PAM using JAAS maybe ???
