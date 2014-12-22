@@ -15,12 +15,14 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Locale:` locale to use for running R sessions (defaults to `en_US.UTF-8`). Note that we only test UTF-8 locales.
 * `cURL.CAinfo:` path to a certificate bundle that may be needed to establish TLS/SSL connections. This is useful in cases where the system cURL installation does not have all necessary root or intermediate certificates. If the path is relative, it will be treated as relative to the configuration root (typically `conf/`).
 * `rcs.engine:` back-end to use for RCloud Storage (RCS) which holds global state of an RCloud deployment. If not specified, flat-files are used which only works reliably in a single-user setting. For distributed deployment, `redis` engine is preferred.
-* `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS. Defaults to `localhost:6379` (applies only when `rcs.engine: redis` is used)
+* `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS. Defaults to `localhost:6379` (this and the following two settings apply only when `rcs.engine: redis` is used)
+* `rcs.redis.db`: database (integer) to use for RCloud in redis, defaults to 0 _(since RCloud 1.3)_
+* `rcs.redis.password`: password to use when connecting to the Redis instance. The default is to not authenticate. _(since RCloud 1.3)_
 * `CRAN.mirror`: URL to the default CRAN mirror to use if no CRAN mirror is set in the the `repos` option by other means. (since RCloud 1.1.2)
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
-* `gist.backend`: package providing back-end for the notebook store. RCloud includes `githubgist` which uses GitHub Gist API and `gitgist` which uses local GIT repositories. `githubgist` is currently the default but it may change in the future, so it is recommended to specify it explicitly. (since RCloud 1.2)
+* `gist.backend`: package providing back-end for the notebook store. RCloud includes `githubgist` which uses GitHub Gist API and `gitgist` which uses local GIT repositories. `githubgist` is currently the default but it may change in the future, so it is recommended to specify it explicitly. _(since RCloud 1.2)_
 
 Different back-ends have different options that can be used. The following settings are used by the `githubgist` backend:
 
@@ -36,7 +38,7 @@ The `gitgist` backend uses the following settings::
 
 Other:
 
-* `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled; since RCloud 1.2)
+* `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled; _since RCloud 1.2_)
 
 Legacy:
 
