@@ -5,6 +5,12 @@ To load the rcloud.support from the command line,
 ROOT=`pwd` R 
 ```
 to point R to the RCloud directory
- 2. in R, run `require(rcloud.support)`
- 3. `rcloud.support:::configure.rcloud("script")`
+ 2. in R, run 
+```
+require(rcloud.support)
+```
+ 3. 
+```
+rcloud.support:::configure.rcloud("script")
+```
 
