@@ -1,4 +1,6 @@
-Various RCloud UI features and behaviors can be extended using the extension mechanism.
+As of RCloud 1.3, various RCloud UI features and behaviors can be extended using the extension mechanism.
+
+[Languages can also be added](RCloud-Language-extensions)
 
 ## Side Panels
 
