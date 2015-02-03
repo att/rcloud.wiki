@@ -1,6 +1,13 @@
-As of RCloud 1.3, various RCloud UI features and behaviors can be extended using the extension mechanism.
+As of RCloud 1.3, various RCloud UI features and behaviors can be extended using the extension mechanism.  [Languages can also be added.](RCloud-Language-extensions)
 
-[Languages can also be added.](RCloud-Language-extensions)
+Load your code when an RCloud session starts by creating an RCloud add-on, which is an R package which gets loaded automatically.  The packages listed under `rcs.system.config.addons` in rcloud.conf will get loaded for all users, and the packages in the [RCS](https://github.com/att/rcloud/wiki/RCS) key `<user>/system/config/addons` will get loaded for that user.
+
+See `rcloud.packages/rcloud.viewer` for a simple example of an addon which creates a side panel.
+
+Since these APIs are new, they are in flux, with more features being added.  The basic interface of all extension mechanisms has the following methods: 
+ * `init()` - this will be called by the system when the system first starts - you shouldn't need to call it.  It calls its own `add()` method to create the default entries.
+ * `add()` - takes an object (hash) of entries, in most cases a description of the controls to be added to the user interface.  The properties of these entries vary, but they always have a `sort` property, which determines the order the UI elements will be displayed, or processors will be run.
+ * `remove()` - takes the name of an entry to remove.  
 
 ## Side Panels
 
