@@ -15,3 +15,5 @@ or Python module
 https://github.com/att/rcloud/blob/develop/rcloud.packages/rcloud.python/R/main.R
 
 for examples.
+
+[It is also possible to extend the RCloud user interface.](RCloud-UI-Extensions)
