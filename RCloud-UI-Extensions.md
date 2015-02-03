@@ -9,6 +9,8 @@ Since these APIs are new, they are in flux, with more features being added.  The
  * `add()` - takes an object (hash) of entries, in most cases a description of the controls to be added to the user interface.  The properties of these entries vary, but they always have a `sort` property, which determines the order the UI elements will be displayed, or processors will be run.
  * `remove()` - takes the name of an entry to remove.  
 
+Beyond that, it is best to look at the existing entries to determine the parameters for each UI extension.  Links to the source are below.
+
 ## Side Panels
 
 E.g. Workspace and Dataframe are implemented as pure extensions.
