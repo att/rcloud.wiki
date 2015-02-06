@@ -18,7 +18,8 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `rcs.redis.host`: host (or optionally `host:port`) of the Redis server to use for RCS. Defaults to `localhost:6379` (this and the following two settings apply only when `rcs.engine: redis` is used)
 * `rcs.redis.db`: database (integer) to use for RCloud in redis, defaults to 0 _(since RCloud 1.3)_
 * `rcs.redis.password`: password to use when connecting to the Redis instance. The default is to not authenticate. _(since RCloud 1.3)_
-* `CRAN.mirror`: URL to the default CRAN mirror to use if no CRAN mirror is set in the the `repos` option by other means. (since RCloud 1.1.2)
+* `CRAN.mirror`: URL to the default CRAN mirror to use if no CRAN mirror is set in the the `repos` option by other means. _(since RCloud 1.1.2)_
+* `compute.separation.modes`: list of modes (comma separated, spaces allowed) that will use separation of the control and compute plane. If not set, compute separation is not used. _(since RCloud 1.3)_
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
