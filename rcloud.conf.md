@@ -8,6 +8,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Exec.auth:` execution authentication method. If set, additional authentication is performed for the execution environment and the user of the session can be switched accordingly (see below). Currently supported value is only `pem` which uses PEM (pluggable authentication modules - either Linux-PEM or OpenPEM is supported) to authenticate as a used of the rcloud machine.
 * `Exec.match.user:` if set to `login` then the execution environment switches the user according to the execution authentication result. Note that the `Rserve` instance must be run as root for this to work.
 * `Exec.anon.user:` if set, anonymous users (i.e. those without GitHub credentials) will be allowed in `Exec.auth` mode and will switch to the given execution user. If `Exec.auth` is enabled and this option is not set, then anonymous access is denied.
+* `Exec.token.renewal.time:` if set, integer, specifies the interval (in seconds) after which RCloud will request renewal of the execution token, invalidating the previous one in the process (to avoid abuse of excessive token lifetime). _(since RCloud 1.3)_
 * `Http.User:` user-id to switch to when serving HTTP/HTTPS requests through `Rserve`. Again, only meaningful when `Rserve` is run with elevated privileges.
 * `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. Defaults to `/welcome.html`
 * `Goodbye.page:` URL (can be relative) that will be loaded after RCloud logout. Defaults to `/goodbye.R`
