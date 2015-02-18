@@ -4,7 +4,7 @@ This page contains additional hints, if the [main installation instructions](/at
 
 # Introduction
 
-RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
+RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/cscheid/rcloud/issues/new).
 ## Installation requirements
 The setup instructions below are for a two different set of users. If you simply wish to run rcloud, please have a look at the Users section. However, if you want to hack around the code, please see the section for Developers. The steps below are specific to Ubuntu, but equivalent commands are available for other linux distributions. 
 
@@ -21,7 +21,7 @@ RCloud requires R packages Cairo, httr which depend on the following system depe
 
 If you are using other Linux systems, the names for the development headers might vary. Please lookup the corresponding names and install them. On Ubuntu, you can simply do
     
-    $ sudo apt-get install libxt-dev libcurl4-openssl-dev libcairo2-dev
+    $ sudo apt-get install git libxt-dev libcurl4-openssl-dev libcairo2-dev
     
 to install all system dependencies.
 
@@ -34,15 +34,9 @@ Upgrade to R 3.0, if you already have it. It'll make your life easier, we promis
     $ sudo apt-get update
     $ sudo apt-get install -y r-base-dev
 
-#### 3. Install unzip
-
- You would need unzip to extract files from the archive when they are downloaded to your system.
-
-    $ sudo apt-get install -y unzip
-
 #### 4. Downloading the source code
 
-The source code available in the github repository, and you can dowload it
+The source code available in the github repository, and you can clone it
     
     $ git clone https://github.com/att/rcloud.git && cd rcloud
 
@@ -127,19 +121,17 @@ The npm version on debian systems is typically older by , so you should try inst
     
 #### 4. Checking out the code
 
-To check out the code 
+The RCloud github repo contains RCloud source code. Simply doing 
 
-    $ git clone https://github.com/att/rcloud.git
+    git clone https://github.com/att/rcloud.git
 
-will download the main source code as well as the submodules. 
+will download the main source code.
 
 We have added `package.json` in multiple locations to compile the javascript dependencies. This will install all the node.js dependencies necessary to create the
 minified javascript files used in Rcloud.
 
-    $ npm install htdocs/js
-    $ npm install htdocs/lib/js/lux
-    $ npm install htdocs/lib/js/rserve-js
-    $ npm install htdocs/lib
+    npm install htdocs/js
+    npm install htdocs/lib
     
 After step 4, please continue steps 5,6,7 & 8 as described in the Users section.
 
@@ -152,64 +144,6 @@ node.js and the necessary dependencies installed), kill any old
 instances of Rcloud running, deauthorize all login tokens, and start a
 new version of Rcloud.
 
-FIXME: Currently `fresh_start.sh` actually kills all Rserve instances
-via killall. Yes, this is blunt and stupid.
-
 #### When things go wrong
 
 If for some reason, you are facing a weird error message OR have a copy of the older code with a known issue - it's best to switch to the latest copy of everything (source code, R packages)
-
-##### a. Update your copy of the source code
-    
-    $ git pull --recurse-submodules
-    
---recurse-submodules in git-pull currently has a known bug. Please see the BUGS section in the git-pull [man-pages](https://www.kernel.org/pub/software/scm/git/docs/git-pull.html#_bugs) for more details. 
-###### Fixing this issue
-
-This should probably help
-
-    $ git submodule init
-    $ git submodule update
-
-to just get the dependencies, and then update your copy of the source code again.
-
-##### b. Force update the packages
-
-The `rcloud.support` package, well, supports R operations in the rcloud server. It is installed automatically when you do a `scripts/fresh_install.sh`. It has a built in function to check the installation for missing R packages, and for installing missing packages automatically. 
-
-In R,
-
-    library(rcloud.support)
-    rcloud.support:::check.installation()
-    
-will return a `TRUE` if all packages are installed.    
-
-It can also force update all packages to their latest version. Most of the packages don't change much, but off late we have updated the package [github](https://github.com/cscheid/rgithub) and [Rserve](http://www.rforge.net/Rserve/) a few times to resolve issues, so it's best to force update them periodically. 
-
-In R,
-
-    library(rcloud.support)
-    rcloud.support:::check.installation(force.all=T)
-
-Will force update the required packages.    
-##### c. Hacking with submodules
-
-Typically, you wouldn't need to. We would always try to commit a working version of the submodule to the main repo. However, if you still need to hack around with the submodules  within a version of rcloud, you can try to work with `git submodule`
-
-See the current version of the submodule
-
-    $git submodule status
-    
-The latest changes
-    
-    $git submodule summary
-    
-And last but not the least, recursively update all submodules to master
-    
-    $git submodule foreach git pull origin master
-
-
-
-    
-
-    
