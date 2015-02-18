@@ -4,7 +4,7 @@
 - [X] Secure Redis with AUTH ???
 
 ## Session Key Server
-- [ ] Java Clients for KRB, Radius, PAM using JAAS maybe ???
+- [X] Java Clients for KRB, Radius, PAM using JAAS maybe ???
 
 ## Amazon Friendly RCloud
 
