@@ -1,6 +1,6 @@
-# WARNING
+# Detailed / specialized installation instructions
 
-**This page is not kept up-to-date with current RCloud releases! Please see the README in the soruces for the canonical installation instructions and refer to this file only for added detail to what is mentioned in the README. If you encounter conflicting information, README wins.**
+This page contains additional hints, if the [main installation instructions](/att/rcloud/tree/develop/doc/INSTALL.md) don't work for you.  This page is not as up-to-date, but it contains lower-level details.
 
 # Introduction
 
