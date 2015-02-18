@@ -4,7 +4,7 @@ This page contains additional hints, if the [main installation instructions](/at
 
 # Introduction
 
-RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/cscheid/rcloud/issues/new).
+RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
 ## Installation requirements
 The setup instructions below are for a two different set of users. If you simply wish to run rcloud, please have a look at the Users section. However, if you want to hack around the code, please see the section for Developers. The steps below are specific to Ubuntu, but equivalent commands are available for other linux distributions. 
 
@@ -127,9 +127,9 @@ The npm version on debian systems is typically older by , so you should try inst
     
 #### 4. Checking out the code
 
-The RCloud github repo contains of rcloud source code and two submodules, [lux](https://github.com/cscheid/lux) and [rserve-js](https://github.com/cscheid/rserve-js). However, you dont have to worry about them. Simply doing 
+To check out the code 
 
-    $ git clone --recursive https://github.com/cscheid/rcloud.git
+    $ git clone https://github.com/att/rcloud.git
 
 will download the main source code as well as the submodules. 
 
