@@ -21,7 +21,7 @@ RCloud requires R packages Cairo, httr which depend on the following system depe
 
 If you are using other Linux systems, the names for the development headers might vary. Please lookup the corresponding names and install them. On Ubuntu, you can simply do
     
-    $ sudo apt-get install git libxt-dev libcurl4-openssl-dev libcairo2-dev
+    sudo apt-get install git libxt-dev libcurl4-openssl-dev libcairo2-dev
     
 to install all system dependencies.
 
@@ -29,16 +29,16 @@ to install all system dependencies.
 
 Upgrade to R 3.0, if you already have it. It'll make your life easier, we promise. If you haven't already, please see below
     
-    $ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
-    $ sudo echo 'deb http://cran.rstudio.com/bin/linux/ubuntu precise/' >> /etc/apt/sources.list
-    $ sudo apt-get update
-    $ sudo apt-get install -y r-base-dev
+    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
+    sudo echo 'deb http://cran.rstudio.com/bin/linux/ubuntu precise/' >> /etc/apt/sources.list
+    sudo apt-get update
+    sudo apt-get install -y r-base-dev
 
 #### 4. Downloading the source code
 
 The source code available in the github repository, and you can clone it
     
-    $ git clone https://github.com/att/rcloud.git && cd rcloud
+    git clone https://github.com/att/rcloud.git && cd rcloud
 
 #### 5. Setting up a github application
 
@@ -60,7 +60,7 @@ This github application will need to point to the location you will deploy rclou
 #### 6. Adding configuration files
 
 Rcloud uses cookies for 
-You would need to modify/create two configuration files. `conf/rcloud.conf` is a general configuration file for rcloud. The file `conf/github_info.txt` is used to specify the connection details for the github API. 
+You would need to modify/create two configuration files. `conf/rcloud.conf` is a general configuration file for rcloud.
 
 ##### a. Setting up conf/rcloud.conf
 If you would be running the server on localhost(127.0.0.1), this is what you need to do. 
@@ -89,7 +89,7 @@ the entry point for the github API (these might differ in
 
 #### 7. Starting the RCloud server
 
-If you are still in the folder `rcloud-master`, just do
+If you are still in the folder `rcloud`, just do
 
     $ ./scripts/fresh_start.sh
 This will reinstall the `rcloud.support` package, recompile the javascript files (if you have node.js and the necessary dependencies installed), kill any old instances of Rcloud running, deauthorize all login tokens, and start a new version of Rcloud.
