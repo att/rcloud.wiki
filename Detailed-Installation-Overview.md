@@ -4,7 +4,7 @@ This page contains additional hints, if the [main installation instructions](/at
 
 # Introduction
 
-RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/cscheid/rcloud/issues/new).
+RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
 ## Installation requirements
 The setup instructions below are for a two different set of users. If you simply wish to run rcloud, please have a look at the Users section. However, if you want to hack around the code, please see the section for Developers. The steps below are specific to Ubuntu, but equivalent commands are available for other linux distributions. 
 
