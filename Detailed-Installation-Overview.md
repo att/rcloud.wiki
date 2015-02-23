@@ -10,7 +10,7 @@ The setup instructions below are for a two different set of users. If you simply
 
 ### Users
 
-This section applies only to users. Some of these steps would be applicable to developers as well. If you are a developer, please jump to the Developers section.
+This section applies to users. Some of these steps would be applicable to developers as well. If you are a developer, please jump to the Developers section.
 #### 1. System Dependencies
 
 RCloud requires R packages Cairo, httr which depend on the following system dependencies
@@ -52,7 +52,7 @@ Let's define `RCLOUD_BASE_URL` as the url where you plan to host RCloud. Also, f
 
 RCloud uses [gists](http://gist.github.com) for storage and GitHub accounts for authentication. Please create a [GitHub](http://www.github.com) login if you don't have one, or, a [Enterprise GitHub](http://enterprise.github.com) account if your organization uses Enterprise GitHub. 
 
-You'll need to create a [GitHub application](https://github.com/settings/applications). Go ahead, open the link and click on "Register New Application" on the top right corner. 
+You'll need to create a [GitHub application](https://github.com/settings/applications). Go ahead and open the link and click on "Register New Application" on the top right corner. 
 
 Please provide the following details in the application registration form 
 
@@ -117,7 +117,7 @@ Most developers use git nowadays, but just in case you don't have that on your s
 
     $ sudo apt-get install git
 
-The npm version on debian systems is typically older by , so you should try installing a later version
+The npm version on debian systems is typically older, so you should try installing a later version
     
     $ sudo apt-get install build-essential libssl-dev
     $ wget http://nodejs.org/dist/v0.10.15/node-v0.10.15.tar.gz; tar xpf node-v0.10.15.tar.gz; cd node-v0.10.15/
@@ -152,4 +152,4 @@ new version of RCloud.
 
 #### When things go wrong
 
-If for some reason, you are facing a weird error message OR have a copy of the older code with a known issue - it's best to switch to the latest copy of everything (source code, R packages)
+If for some reason, you are facing a weird error message OR have a copy of the older code with a known issue - it's best to switch to the latest copy of everything (source code, R packages).
