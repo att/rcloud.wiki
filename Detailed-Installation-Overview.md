@@ -4,9 +4,9 @@ This page contains additional hints, if the [main installation instructions](/at
 
 # Introduction
 
-RCloud is currently under heavy development. If you are having trouble setting up rcloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
+RCloud is currently under heavy development. If you are having trouble setting up RCloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
 ## Installation requirements
-The setup instructions below are for a two different set of users. If you simply wish to run rcloud, please have a look at the Users section. However, if you want to hack around the code, please see the section for Developers. The steps below are specific to Ubuntu, but equivalent commands are available for other linux distributions. 
+The setup instructions below are for a two different set of users. If you simply wish to run RCloud, please have a look at the Users section. However, if you want to hack around the code, please see the section for Developers. The steps below are specific to Ubuntu, but equivalent commands are available for other linux distributions. 
 
 ### Users
 
@@ -50,7 +50,7 @@ The source code available in the github repository, and you can clone it
 
 Let's define `RCLOUD_BASE_URL` as the url where you plan to host RCloud. Also, for the sake of simplicity, let's assume that you are hosting at `127.0.0.1`, which is localhost. 
 
-Rcloud uses [gists](http://gist.github.com) for storage and Github accounts for authentication. Please create a [github](http://www.github.com) login if you don't have one, or, a [Enterprise Github](http://enterprise.github.com) account if your organization uses Enterprise Github. 
+RCloud uses [gists](http://gist.github.com) for storage and Github accounts for authentication. Please create a [github](http://www.github.com) login if you don't have one, or, a [Enterprise Github](http://enterprise.github.com) account if your organization uses Enterprise Github. 
 
 You'll need to create a [github application](https://github.com/settings/applications). Go ahead, open the link and click on "Register New Application" on the top right corner. 
 
@@ -61,12 +61,12 @@ Please provide the follwing details in the application registration form
     Callback URL: http://127.0.0.1:8080/login_successful.R
         
 
-This github application will need to point to the location you will deploy rcloud (`RCLOUD_BASE_URL`, or in this case `127.0.0.1`). 
+This github application will need to point to the location you will deploy RCloud (`RCLOUD_BASE_URL`, or in this case `127.0.0.1`). 
 
 #### 6. Adding configuration files
 
-Rcloud uses cookies for 
-You would need to modify/create two configuration files. `conf/rcloud.conf` is a general configuration file for rcloud.
+RCloud uses cookies for 
+You would need to modify/create two configuration files. `conf/rcloud.conf` is a general configuration file for RCloud.
 
 ##### a. Setting up conf/rcloud.conf
 If you would be running the server on localhost(127.0.0.1), this is what you need to do. 
@@ -81,7 +81,7 @@ Alternatively, you can set `Host:` instead with the same effect.
 
 ##### b. Setting up github
     
-Remember the new application you created on github? Well, now it's time for rcloud to know about the github application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
+Remember the new application you created on github? Well, now it's time for RCloud to know about the github application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
 
     github.client.id: your.20.character.client.id
     github.client.secret: your.40.character.client.secret
@@ -98,7 +98,7 @@ the entry point for the github API (these might differ in
 If you are still in the folder `rcloud`, just do
 
     $ ./scripts/fresh_start.sh
-This will reinstall the `rcloud.support` package, recompile the javascript files (if you have node.js and the necessary dependencies installed), kill any old instances of Rcloud running, deauthorize all login tokens, and start a new version of Rcloud.
+This will reinstall the `rcloud.support` package, recompile the javascript files (if you have node.js and the necessary dependencies installed), kill any old instances of RCloud running, deauthorize all login tokens, and start a new version of RCloud.
 
 
 #### 8. Authorizing the github app
@@ -134,21 +134,21 @@ The RCloud github repo contains RCloud source code. Simply doing
 will download the main source code.
 
 We have added `package.json` in multiple locations to compile the javascript dependencies. This will install all the node.js dependencies necessary to create the
-minified javascript files used in Rcloud.
+minified javascript files used in RCloud.
 
     npm install htdocs/js
     npm install htdocs/lib
     
 After step 4, please continue steps 5,6,7 & 8 as described in the Users section.
 
-#### 9. Starting rcloud
+#### 9. Starting RCloud
 
-The safest way to install rcloud currently is to simply run the
+The safest way to install RCloud currently is to simply run the
 `scripts/fresh_start.sh` script. This will reinstall the
 `rcloud.support` package, recompile the javascript files (if you have
 node.js and the necessary dependencies installed), kill any old
-instances of Rcloud running, deauthorize all login tokens, and start a
-new version of Rcloud.
+instances of RCloud running, deauthorize all login tokens, and start a
+new version of RCloud.
 
 #### When things go wrong
 
