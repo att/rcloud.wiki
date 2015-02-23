@@ -36,32 +36,32 @@ Upgrade to R 3.0, if you already have it. It'll make your life easier, we promis
 
 #### 3. Get git
 
-We'll be cloning the sources from Github so you need git
+We'll be cloning the sources from GitHub so you need git
 
     sudo apt-get install git
 
 #### 4. Downloading the source code
 
-The source code available in the github repository, and you can clone it
+The source code is available in the GitHub repository, and you can clone it
     
     git clone https://github.com/att/rcloud.git && cd rcloud
 
-#### 5. Setting up a github application
+#### 5. Setting up a GitHub application
 
 Let's define `RCLOUD_BASE_URL` as the url where you plan to host RCloud. Also, for the sake of simplicity, let's assume that you are hosting at `127.0.0.1`, which is localhost. 
 
-RCloud uses [gists](http://gist.github.com) for storage and Github accounts for authentication. Please create a [github](http://www.github.com) login if you don't have one, or, a [Enterprise Github](http://enterprise.github.com) account if your organization uses Enterprise Github. 
+RCloud uses [gists](http://gist.github.com) for storage and GitHub accounts for authentication. Please create a [GitHub](http://www.github.com) login if you don't have one, or, a [Enterprise GitHub](http://enterprise.github.com) account if your organization uses Enterprise GitHub. 
 
-You'll need to create a [github application](https://github.com/settings/applications). Go ahead, open the link and click on "Register New Application" on the top right corner. 
+You'll need to create a [GitHub application](https://github.com/settings/applications). Go ahead, open the link and click on "Register New Application" on the top right corner. 
 
-Please provide the follwing details in the application registration form 
+Please provide the following details in the application registration form 
 
     Application Name: RCloud
     Homepage URL: http://127.0.0.1:8080/login.html
     Callback URL: http://127.0.0.1:8080/login_successful.R
         
 
-This github application will need to point to the location you will deploy RCloud (`RCLOUD_BASE_URL`, or in this case `127.0.0.1`). 
+This GitHub application will need to point to the location you will deploy RCloud (`RCLOUD_BASE_URL`, or in this case `127.0.0.1`). 
 
 #### 6. Adding configuration files
 
@@ -79,9 +79,9 @@ If you have trouble with authentication, make sure your hostname is FQDN (fully 
 
 Alternatively, you can set `Host:` instead with the same effect.
 
-##### b. Setting up github
+##### b. Setting up GitHub
     
-Remember the new application you created on github? Well, now it's time for RCloud to know about the github application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
+Remember the new application you created on GitHub? Well, now it's time for RCloud to know about the GitHub application. Please edit the file `conf/rcloud.conf` and modify the contents. If you're using github.com, then part of your file will look like this: 
 
     github.client.id: your.20.character.client.id
     github.client.secret: your.40.character.client.secret
@@ -89,8 +89,8 @@ Remember the new application you created on github? Well, now it's time for RClo
     github.api.url: https://api.github.com/
     github.gist.url: https://gist.github.com/
 
-The third and fourth lines are the base URL of the github website and
-the entry point for the github API (these might differ in
+The third and fourth lines are the base URL of the GitHub website and
+the entry point for the GitHub API (these might differ in
 [Enterprise Github](http://enterprise.github.com) deployments).
 
 #### 7. Starting the RCloud server
@@ -101,10 +101,10 @@ If you are still in the folder `rcloud`, just do
 This will reinstall the `rcloud.support` package, recompile the javascript files (if you have node.js and the necessary dependencies installed), kill any old instances of RCloud running, deauthorize all login tokens, and start a new version of RCloud.
 
 
-#### 8. Authorizing the github app
+#### 8. Authorizing the GitHub app
 
 Then go to `http://127.0.0.1:8080/login.R`, click login, and authorize
-access to your account through github.
+access to your account through GitHub.
 
 
 ### Developers
@@ -127,7 +127,7 @@ The npm version on debian systems is typically older by , so you should try inst
     
 #### 4. Checking out the code
 
-The RCloud github repo contains RCloud source code. Simply doing 
+The RCloud GitHub repo contains RCloud source code. Simply doing 
 
     git clone https://github.com/att/rcloud.git
 
