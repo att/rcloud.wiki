@@ -14,12 +14,42 @@ Then, install the code in the client by calling `rcloud.install.js.module`, whic
 
 For example, most RCloud extensions contain a function that looks something like this, which combines loading the code from a package resource, and installing the source on the client:
 ```{r}
-  f <- function(module.name, module.path) {
-    path <- system.file("javascript", module.path, package="rcloud.enviewer")
+  install.js.resource <- function(package.name, module.name, module.path) {
+    path <- system.file("javascript", module.path, package=package.name)
     caps <- rcloud.install.js.module(module.name,
                                      paste(readLines(path), collapse='\n'))
     caps
   }
 ```
 
-The format of JavaScript `rcloud.install.js.module` is somewhat unique, and deserves some explanation.
+The equivalent for installing JavaScript from an asset is
+```{r}
+  install.js.asset <- function(module.name, asset.name) {
+    caps <- rcloud.install.js.module(module.name, rcloud.get.asset(asset.name))
+    caps
+  }
+```
+
+The format of JavaScript code required by `rcloud.install.js.module` is particular, and deserves some explanation.  Because the code will be evaluated on the client using, yes, [eval](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval), the code must be a single expression, without a terminating `;`.  It must also evaluate to a single function, or an object containing only functions.
+
+Additionally, any JavaScript functions called from R will be called *asynchronously*: they take a function called a [continuation](http://en.wikipedia.org/wiki/Continuation-passing_style) as their last parameter, and only when the continuation is called does execution return to the R function.
+
+Thus, the simplest valid JavaScript code that can be installed by RCloud is
+```{javascript}
+(function(x, k) {
+    k();
+})
+```
+
+Or, in object form:
+```{javascript}
+({
+f: function(x, k) {
+    k()
+}
+})
+```
+
+
+## Calling R from JavaScript
+
