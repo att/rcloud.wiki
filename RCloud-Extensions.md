@@ -52,7 +52,7 @@ The next line calls this function in order to install `rcloud.enviewer.js`, whic
 
 Finally, if the function returns non-null, it means the package was loaded in an RCloud session and it is safe to call the JavaScript functions that were returned.  So this function uses `rcloud.support:::make.oc` to wrap a couple of R functions from the same package that the client code will need, `rcloud.enviewer.refresh` and `rcloud.enviewer.view.dataframe`, and passes them to the client initialization function which was returned.
 
-See [R-JavaScript binding](R-JavaScript binding) for more details on how to call R functions from JavaScript, and JavaScript functions from R.
+See [R-JavaScript binding] for more details on how to call R functions from JavaScript, and JavaScript functions from R.
 
 ### DESCRIPTION
 
