@@ -53,3 +53,4 @@ f: function(x, k) {
 
 ## Calling R from JavaScript
 
+To wrap an R function as an ocap so it can be called from JavaScript, call `rcloud.support:::make.oc` on it, and then pass the result to a JavaScript function that was already wrapped as an ocap.
