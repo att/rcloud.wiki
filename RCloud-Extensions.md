@@ -18,7 +18,7 @@ Files at the root level:
 Directories:
  - `R/` - contains R sources
  - `inst/javascript` - contains javascript sources to be loaded dynamically by the package.  See the next section for details.
- - `inst/*language*` - contains *language* sources
+ - `inst/<em>language</em>` - contains *language* sources
  - `inst/www` - contains static resources to be served by HTTP, such as HTML, javascript, or images.  If package `x` contains file `inst/www/y.html`, and `rcloud.org` is an RCloud server (it's not), then `y.html` will be available at `http://rcloud.org/shared.R/x/y.html`
 
 ### Loading JavaScript into the client
