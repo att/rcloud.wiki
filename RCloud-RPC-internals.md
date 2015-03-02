@@ -13,3 +13,5 @@ The OCAP `setup_js_installer -> rcloud.setup.js.installer` has to be called to r
 ## R functions
 
 R functions are registered via `make.oc` (creating an `OCref` object) which guarantees termination when the function is called and will return an R object of class `OCAP-eval-error` on error. Alternatively, it is possible to use `Rserve:::ocap(f, name)` directly, but that doesn't guarantee termination and thus use `RESP_ERR` with error code -1 (encoded as 127). All `OCref` objects are transformed into JS functions which require a continuation of the form `function(err, v)`.
+
+Note that rserve-js doesn't treat `OCAP-eval-error` in any special way, so OCAPs created with `make.oc` only signal `err` on communication errors, not on R evaluation errors.
