@@ -1,11 +1,11 @@
-Notebooks called via `notebook.R` are evaluated and the result has to be a function. That function is then called with the following arguments:
+Notebooks called via `notebook.R` are evaluated (R cells only!) and the result has to be a function. That function is then called with the following arguments:
 
 mandatory:
 - `notebook` argument is set to the notebook ID
 - the full path piece of the url is passed as `.url` (sorry for the misnomer)
 
 optional:
-- query parameters are parsed into arguments [e.g. `?a=b` is passed as `"b"` value of argument `a`]
+- query parameters are parsed into arguments [e.g. `?a=b` is passed as `(a="b")`]
 - body is passed as the `.body` argument if present. Content of type `application/x-www-form-urlencoded` is parsed into a named character vector (`a=b&c=d` is parsed into `c(a="b", c="d")`), all other types are passed as the raw vector of the body content with `content-type` attribute storing the content type from the header.
 - cookies are parsed into the `.cookies` argument
 - dynamic paths beyond`.self` are passed as a `.path.info` argument (character vector)
@@ -13,7 +13,8 @@ optional:
 Probably the most trivial notebook to show what's passed:
 
 ```r
-function(...) WebResult("html",paste(capture.output(str(list(...))),collapse="\n"), "text/plain")
+function(...) WebResult("html", paste(capture.output(str(list(...))),
+                        collapse="\n"), "text/plain")
 ```
 
 Most simple GET:
