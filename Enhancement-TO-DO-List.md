@@ -28,5 +28,12 @@
 - [ ] Build aptitude friendly project for configure and make of RCloud as an application
 - [ ] Find out what it takes to publish in Ubuntu Universe Rep.
 
+## Mac OS X Friendly RCloud - for use when there is no connectivity
+
+- [ ] Create a package installer 
+- [ ] Help user set up some variables such as CRAN repo, Python repo
+- [ ] Help user install (pre-fetch) packages such as Math-Jax
+- [ ] Help user connect to local Github on Mac 
+
 ## Logs
 - [ ] Introduce more logging metrics for runtime profiling
