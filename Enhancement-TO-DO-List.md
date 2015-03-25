@@ -1,10 +1,10 @@
 # TO DO
 
 ## High Priority
-- [X] Secure Redis with AUTH ???
+- [X] Secure Redis with AUTH
 
 ## Session Key Server
-- [X] Java Clients for KRB, Radius, PAM using JAAS maybe ???
+- [X] Java Clients for KRB, LDAP, custom Login Module using JAAS (https://github.com/s-u/SessionKeyServer/blob/master/README.md)
 
 ## Amazon Friendly RCloud
 
@@ -16,14 +16,11 @@
 
 ## Docker Friendly RCloud
 
-- [ ] Dockerize RCloud Build Scripts (Possibly leverage cloud foundry scripts]
-- [ ] Ubuntu and RedHat OS Bases:
- -- [https://registry.hub.docker.com/_/centos/]
- -- [https://registry.hub.docker.com/_/ubuntu/]
- -- [https://registry.hub.docker.com/_/redis/]
- -- [https://registry.hub.docker.com/u/yoshz/solr/]
+- [ ] Dockerize RCloud Build Scripts
+- [ ] Ubuntu/Debian OS Base 
  -- [ ] Create one for SKS ? 
 - [ ] Push the container to Docker HUB for public available containers [https://registry.hub.docker.com/]
+- [ ] Merge with the rocker project ?
 
 ## Ubuntu Repository
 
