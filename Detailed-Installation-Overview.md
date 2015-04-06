@@ -1,6 +1,10 @@
 # Detailed / specialized installation instructions
 
-This page contains additional hints, if the [main installation instructions](/att/rcloud/tree/develop/doc/INSTALL.md) don't work for you.  This page is not as up-to-date, but it contains lower-level details.
+**Do not use these instructions** as your primary guide!!!
+
+Use the [main installation instructions](/att/rcloud/tree/develop/doc/INSTALL.md) instead.
+
+This page is not as up-to-date, but it may contain extra hints if the main instructions do not work for you.
 
 # Introduction
 
