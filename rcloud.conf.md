@@ -21,6 +21,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `rcs.redis.password`: password to use when connecting to the Redis instance. The default is to not authenticate. _(since RCloud 1.3)_
 * `CRAN.mirror`: URL to the default CRAN mirror to use if no CRAN mirror is set in the the `repos` option by other means. _(since RCloud 1.1.2)_
 * `compute.separation.modes`: list of modes (comma separated, spaces allowed) that will use separation of the control and compute plane. If not set, compute separation is not used. _(since RCloud 1.3)_
+* `http.static.nocache`: logical (`yes` or `TRUE` vs anything else), if enabled `Cache-control: no-cache` HTTP header is added for static content disallowing proxies and browsers to cache content. The default for RCloud 1.3-1.3.2 was `yes`, for all other versions is `no`. _(since RCloud 1.3.3)_
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
