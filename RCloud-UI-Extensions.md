@@ -44,7 +44,7 @@ rcloud.menu.forum: 2000, edit, link, Forum, https://rcloud.research.att.com/foru
 rcloud.menu.about: 3000, edit, link, About, https://rcloud.research.att.com/rcloud_about.html
 ```
 
-Where fields are:
+Where the fields are:
 ```
 rcloud.menu.name: sort, modes, type, title, link, target
 ```
