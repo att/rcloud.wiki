@@ -35,6 +35,24 @@ Operating on incoming text/html output and on jQuery selections after it has bee
 
 https://github.com/att/rcloud/blob/develop/htdocs/js/notebook/cell_processors.js
 
+## Navbar Menus
+
+The links in the upper right corner of the navbar, including the Advanced Menu. Simple links can be added using rcloud.conf:
+
+```
+rcloud.menu.forum: 2000, edit, link, Forum, https://rcloud.research.att.com/forum
+rcloud.menu.about: 3000, edit, link, About, https://rcloud.research.att.com/rcloud_about.html
+```
+
+Where fields are:
+```
+rcloud.menu.name: sort, modes, type, title, link, target
+```
+
+Modes is pipe-separated list of (for now) `edit` and `view`. Type is (for now) just `link` or `divider`. Target defaults to `_blank` to open in a new tab/window.
+
+Menus need to be added using JavaScript in an extension.
+
 ## Advanced Menu
 
 That annoying bucket of clutter at the upper right corner.
