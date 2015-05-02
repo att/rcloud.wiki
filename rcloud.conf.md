@@ -39,6 +39,11 @@ The `gitgist` backend uses the following settings::
 
 * `gist.git.root`: path to the GIT storage root (mandatory, typically `${ROOT}/data/gists`)
 
+A couple of options are wildcarded, controlling multiple start-up options:
+
+* `rcs.system.*` sets key/value pairs to the [[RCS]] tree `.allusers/system/*` when RCloud is started up.
+* `rcloud.menu.*` adds menu items to the right area of the navbar when the user interface loads - see the [Navbar Menus Extension Point](https://github.com/att/rcloud/wiki/RCloud-UI-Extensions#navbar-menus) for more information.
+
 Other:
 
 * `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled; _since RCloud 1.2_)
