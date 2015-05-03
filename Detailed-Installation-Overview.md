@@ -6,6 +6,8 @@ Use the [main installation instructions](/att/rcloud/tree/develop/doc/INSTALL.md
 
 This page is **not up-to-date**, but it may contain extra hints if the main instructions do not work for you.
 
+No, really. Stop now. [Go here instead.](/att/rcloud/tree/develop/doc/INSTALL.md)
+
 # Introduction
 
 RCloud is currently under heavy development. If you are having trouble setting up RCloud, please raise an issue [here](https://github.com/att/rcloud/issues/new).
