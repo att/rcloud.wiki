@@ -2,7 +2,7 @@
 
 RCS is used internally to store notebook lists and metadata, and user preferences.  
 
-NOTE: as of RCloud 1.4, RCS will be inaccessible from the compute (notebook) process. If your notebook needs access to a key-value store, it should use a separate redis instance. 
+**NOTE**: as of RCloud **1.4**, RCS will be inaccessible from the compute (notebook) process. If your notebook needs access to a key-value store, it should use a separate redis instance. 
 
 ## RCS details
 
