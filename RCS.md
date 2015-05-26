@@ -1,6 +1,8 @@
 **RCS** is a fast storage of common metadata in a RCloud deployment instance. For lack of a better name, RCS stands for RCloud Storage. Conceptually, the back-end can be an arbitrary key/value store; RCloud provides out-of-the-box bindings to a Redis back-end and a (deprecated) file-based back-end.
 
-RCS is used internally to store notebook lists and metadata, and user preferences.  RCloud applications are also welcome to use RCS through the functions in [rcs.R](https://github.com/att/rcloud/blob/develop/rcloud.support/R/rcs.R); however, they are only allowed to write to keys under `<user>/`.  This may be enforced in the future.
+RCS is used internally to store notebook lists and metadata, and user preferences.  
+
+NOTE: as of RCloud 1.4, RCS will be inaccessible from the compute (notebook) process. If your notebook needs access to a key-value store, it should use a separate redis instance. 
 
 ## RCS details
 
