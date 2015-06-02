@@ -20,6 +20,7 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
 * `.notebook` - information about notebooks
 * `.stash` - stashed notebooks
 * `.allusers` - options for all users
+* `.cryptgroup` - protection groups for notebooks
 
 ### Currently used keys:
 
@@ -35,6 +36,7 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
  * `.notebook/<notebook-id>/description` - name of notebook
  * `.notebook/<notebook-id>/last_commit` - last modified timestamp
  * `.notebook/<notebook-id>/visible` - boolean, whether other users can see the notebook in `All Notebooks`
+ * `.notebook/<notebook-id>/cryptgroup` - protection group (id) of the notebook
 
 #### User state and options
  * `<user>/system/config/current/` - current open notebook
@@ -49,3 +51,8 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
  * `.allusers/system/config/*` - options for all users
    * `.allusers/system/config/addons` - vector of RCloud extension packages to load for all users with each session
    * `.allusers/system/config/featured_users` - vector of users to populate RCloud Sample Notebooks
+
+#### Notebook protection groups
+ * `.cryptgroup/<groupid>/name` - protection group name
+ * `.cryptgroup/<groupid>/users/<user>` - boolean, whether that user is an admin of that group
+ * `<user>/system/cryptgroups/<groupid>` - boolean, whether that user is an admin of that group
