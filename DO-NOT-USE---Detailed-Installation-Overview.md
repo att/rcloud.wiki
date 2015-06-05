@@ -1,6 +1,6 @@
 # Specialized installation instructions
 
-**Do not use these instructions** as your primary guide!!!
+**DO NOT USE these instructions** as your primary guide!!!
 
 Use the [main installation instructions](/att/rcloud/tree/develop/doc/INSTALL.md) instead.
 
