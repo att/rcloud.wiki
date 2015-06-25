@@ -11,6 +11,8 @@ You can [file a Github issue](/att/rcloud/issues/new).
 
 * [[RCS]] key/value store in RCloud, conventions and considerations
 * [[mini.html]] minimalistic API for webpages to use RCloud notebooks in sessions
+* [[RCloud Extensions]] are packages that add languages and user interface elements to RCloud
+* To understand how R and JavaScript functions call each other, read [[R-JavaScript binding]]
 
 ## Other
 
