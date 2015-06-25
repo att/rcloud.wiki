@@ -1,8 +1,7 @@
 ## Configuration
 
-* Most important information is in [INSTALL.md](/att/rcloud/blob/develop/doc/INSTALL.md).
+* Installation instructions are in [INSTALL.md](/att/rcloud/blob/develop/doc/INSTALL.md).
 * The main configuration file is conf/[[rcloud.conf]]
-* Detailed/special configuration options can be found [here](Detailed-Installation-Overview)
 
 ## Need help?
 
