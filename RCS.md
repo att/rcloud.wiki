@@ -52,6 +52,9 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
    * `.allusers/system/config/addons` - vector of RCloud extension packages to load for all users with each session
    * `.allusers/system/config/featured_users` - vector of users to populate RCloud Sample Notebooks
 
+#### Sessions
+ * `<user>/system/session/<id>/info` - list of session properties (pid, uid, user etc.)
+
 #### Notebook protection groups
  * `.cryptgroup/<groupid>/name` - protection group name
  * `.cryptgroup/<groupid>/users/<user>` - boolean, whether that user is an admin of that group
