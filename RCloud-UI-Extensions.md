@@ -1,6 +1,6 @@
 As of RCloud 1.3, various RCloud UI features and behaviors can be extended using the extension mechanism.  [Languages can also be added.](RCloud-Language-extensions)
 
-Load your code when an RCloud session starts by creating an RCloud add-on, which is an R package which gets loaded automatically.  The packages listed under `rcloud.alluser.addons` (`rcs.system.config.addons` before RCloud 1.5) in rcloud.conf will get loaded for all users, and the packages in the [RCS](https://github.com/att/rcloud/wiki/RCS) key `<user>/system/config/addons` will get loaded for that user.
+Load your code when an RCloud session starts by creating an RCloud add-on, which is an R package which gets loaded automatically.  The packages listed under `rcloud.alluser.addons` (`rcs.system.config.addons` before RCloud 1.5) in [[rcloud.conf]] will get loaded for all users, and the packages in the [RCS](https://github.com/att/rcloud/wiki/RCS) key `<user>/system/config/addons` will get loaded for that user.
 
 See `rcloud.packages/rcloud.viewer` for a simple example of an addon which creates a side panel.
 
