@@ -1,6 +1,6 @@
 As of RCloud 1.3, various RCloud UI features and behaviors can be extended using the extension mechanism.  [Languages can also be added.](RCloud-Language-extensions)
 
-Load your code when an RCloud session starts by creating an RCloud add-on, which is an R package which gets loaded automatically.  The packages listed under `rcloud.alluser.addons` in [[rcloud.conf]] will get loaded for all users, and the packages in the [RCS](https://github.com/att/rcloud/wiki/RCS) key `<user>/system/config/addons` will get loaded for that user. (Prior to RCloud 1.5, the list of addons for all users was controlled by `.allusers/system/config/addons` and populated by `rcs.system.config.addons`.)
+Load your code when an RCloud session starts by creating an RCloud add-on, which is an R package which gets loaded automatically.  The packages listed under `rcloud.alluser.addons` in [[rcloud.conf]] will get loaded for all users, and the packages in the [RCS](https://github.com/att/rcloud/wiki/RCS) key `<user>/system/config/addons` will get loaded for that user. 
 
 See `rcloud.packages/rcloud.viewer` for a simple example of an addon which creates a side panel.
 
@@ -10,6 +10,9 @@ Since these APIs are new, they are in flux, with more features being added.  The
  * `remove()` - takes the name of an entry to remove.  
 
 Beyond that, it is best to look at the existing entries to determine the parameters for each UI extension.  Links to the source are below.
+
+### Configuration change
+Prior to RCloud 1.5, the list of addons for all users was controlled by `.allusers/system/config/addons` and populated by `rcs.system.config.addons`. This didn't allow multiple RCloud instances using the same RCS with different settings.
 
 ## Side Panels
 
