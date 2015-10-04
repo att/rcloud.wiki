@@ -23,6 +23,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `compute.separation.modes`: list of modes (comma separated, spaces allowed) that will use separation of the control and compute plane. If not set, compute separation is not used. _(since RCloud 1.3)_
 * `http.static.nocache`: logical (`yes` or `TRUE` vs anything else), if enabled `Cache-control: no-cache` HTTP header is added for static content disallowing proxies and browsers to cache content. The default for RCloud 1.3-1.3.2 was `yes`, for all other versions is `no`. _(since RCloud 1.3.3)_
 * `rcloud.languages`: list of packages (comma separated, spaces allowed) that will be loaded at RCloud start to provide languages for the cells. More information about RCloud language extensions [[on the wiki page|RCloud-Language-extensions]]
+* `rcloud.alluser.addons`: list of packages that will be loaded at the start of each session, usually to provide [[UI extensions|RCloud-UI-Extensions]]. ([[Formerly rcs.system.config.addons|RCloud-UI-Extensions#configuration-change]].)
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
