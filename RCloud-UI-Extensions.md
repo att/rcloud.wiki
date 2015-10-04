@@ -12,7 +12,7 @@ Since these APIs are new, they are in flux, with more features being added.  The
 Beyond that, it is best to look at the existing entries to determine the parameters for each UI extension.  Links to the source are below.
 
 ### Configuration change
-Prior to RCloud 1.5, the list of addons for all users was controlled by `.allusers/system/config/addons` and populated by `rcs.system.config.addons`. This didn't allow multiple RCloud instances using the same RCS with different settings.
+Prior to RCloud 1.5, the list of addons for all users was controlled by `.allusers/system/config/addons` and populated by `rcs.system.config.addons`. This didn't allow multiple RCloud instances using the same RCS with different settings, so now it's just the rcloud.conf key `rcloud.alluser.addons`.
 
 ## Side Panels
 
