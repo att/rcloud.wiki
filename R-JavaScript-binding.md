@@ -93,3 +93,51 @@ Yes, that is a lot of brackets!  If you run into a syntax error, it will be disp
 ## Calling R from JavaScript
 
 To wrap an R function as an ocap so it can be called from JavaScript, call `rcloud.support:::make.oc` on it, and then pass the result to a JavaScript function that was already wrapped as an ocap.
+
+The function will be exposed to JavaScript as an asynchronous function with an [error-first callback](http://thenodeway.io/posts/understanding-error-first-callbacks/). It's asynchronous so that it won't tie up the browser while it executes, and it "returns" the error first <s>so that it can't be ignored</s> because that's the de facto standard for asynchronous callbacks.
+
+For example, say you have a function `fib` in R which takes a single argument `len` and returns `len` Fibonnaci numbers:
+
+```{r}
+fib <- function(len) {
+    fibvals <- numeric(len)
+    fibvals[1] <- 1
+    fibvals[2] <- 1
+    for (i in 3:len) { 
+        fibvals[i] <- fibvals[i-1]+fibvals[i-2]
+    }
+    fibvals
+}
+```
+
+Then we wrap it in an ocap like so:
+
+```{r}
+fib.oc <- rcloud.support:::make.oc(fib)
+```
+
+We can define our JavaScript function that calls `fib.oc` like so:
+
+```{js}
+({
+f: function(context_id, fib, k) {
+    // the RCloud process is not currently reentrant
+    // we have to call it later. let's use a button
+    var button = $('<input type=button value="20 fibs"/>');
+    button.click(function() {
+        fib(20, function(err, ff) {
+            // this will go to the session pane
+            // because cell context is gone
+            var p = $('<p></p>').append(ff.join(','));
+            RCloud.session.invoke_context_callback('selection_out', context_id, p);
+        })
+    });
+    RCloud.session.invoke_context_callback('selection_out', context_id, button)
+    k('yes');
+}
+})
+```
+
+Two things are of note here: 
+ 1. The R process in RCloud is currently not [reentrant](https://en.wikipedia.org/wiki/Reentrancy_(computing)): you can't call from R to JavaScript and back to R.  To demonstrate this functionality in a simple way, we are creating a button which will call into R when it's clicked -- after the cell is finished executing. This is one common use for calling R from JavaScript, in response to events in the user interface.
+ 2. This uses an RCloud 1.6 function `RCloud.session.invoke_context_callback` for expository reasons
