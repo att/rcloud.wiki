@@ -138,6 +138,30 @@ f: function(context_id, fib, k) {
 })
 ```
 
+Passing the R function to JavaScript looks like this:
+```{r}
+print(o$f(Rserve.context(), fib.oc))
+```
+
 Two things are of note here: 
  1. The R process in RCloud is currently not [reentrant](https://en.wikipedia.org/wiki/Reentrancy_(computing)): you can't call from R to JavaScript and back to R.  To demonstrate this functionality in a simple way, we are creating a button which will call into R when it's clicked — after the cell is finished executing. This is one common use for calling R from JavaScript, in response to events in the user interface.
- 2. This uses an RCloud 1.6 function `RCloud.session.invoke_context_callback` for expository reasons
+ 2. This example uses an RCloud 1.6 function `RCloud.session.invoke_context_callback` for an easy way to add content to the cell from JavaScript. (That's also the purpose for passing `Rserve.context()` to JavaScript, which identifies the current cell to receive output.) The language bindings work the same in earlier versions of RCloud, and these parts can be ignored.
+
+### Promisification
+
+[Promises](https://github.com/petkaantonov/bluebird#what-are-promises-and-why-should-i-use-them) are a nicer way to deal with asynchronous functions. Instead of passing a callback to `fib` when calling it from JavaScript, one could write those lines like this:
+
+```{js}
+    var fib_p = Promise.promisify(fib);
+    button.click(function() {
+        fib_p(7).then(function(ff) {
+            // this will go to the session pane
+            // because cell context is gone
+            var p = $('<p></p>').append(ff.join(','));
+            RCloud.session.invoke_context_callback('selection_out', context_id, p);
+        })
+    });
+```
+
+This gets especially useful when there are multiple asynchronous calls which have to be sequenced in order.
+
