@@ -139,5 +139,5 @@ f: function(context_id, fib, k) {
 ```
 
 Two things are of note here: 
- 1. The R process in RCloud is currently not [reentrant](https://en.wikipedia.org/wiki/Reentrancy_(computing)): you can't call from R to JavaScript and back to R.  To demonstrate this functionality in a simple way, we are creating a button which will call into R when it's clicked -- after the cell is finished executing. This is one common use for calling R from JavaScript, in response to events in the user interface.
+ 1. The R process in RCloud is currently not [reentrant](https://en.wikipedia.org/wiki/Reentrancy_(computing)): you can't call from R to JavaScript and back to R.  To demonstrate this functionality in a simple way, we are creating a button which will call into R when it's clicked&emdash;after the cell is finished executing. This is one common use for calling R from JavaScript, in response to events in the user interface.
  2. This uses an RCloud 1.6 function `RCloud.session.invoke_context_callback` for expository reasons
