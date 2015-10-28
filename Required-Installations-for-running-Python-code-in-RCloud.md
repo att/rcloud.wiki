@@ -90,9 +90,9 @@ If you want full Python cell support available in the release of RCloud, you wil
 
 **Installing via pip**
 
-If you want to use latest manually compiled IPython, use `pip` *instead* of the above Ubuntu instructions:
+If you want to use latest manually compiled IPython, use `pip` *instead* of the above Ubuntu instructions. Note that ipython3 is not yet supported:
 
-    pip install ipython
+    pip install ipython==2.4.1
 
 Re-start RCloud create a Python cell and type some Python program. It should be executed successfully.
 
