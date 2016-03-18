@@ -27,6 +27,7 @@ mandatory:
 - the full path piece of the url is passed as `.url` (sorry for the misnomer)
 
 optional:
+- `.version` is passed if a particular notebook version was requested
 - query parameters are parsed into arguments [e.g. `?a=b` is passed as `(a="b")`]
 - body is passed as the `.body` argument if present. Content of type `application/x-www-form-urlencoded` is parsed into a named character vector (`a=b&c=d` is parsed into `c(a="b", c="d")`), all other types are passed as the raw vector of the body content with `content-type` attribute storing the content type from the header.
 - cookies are parsed into the `.cookies` argument
