@@ -7,6 +7,10 @@
 
 You can [file a Github issue](/att/rcloud/issues/new).
 
+## User documentation
+
+* [[notebook.R-API]]
+
 ## Developer documentation
 
 * [[RCS]] key/value store in RCloud, conventions and considerations
