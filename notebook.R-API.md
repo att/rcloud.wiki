@@ -1,3 +1,25 @@
+The `notebook.R` entry point serves two purposes:
+- serve notebooks as "scripts" processing REST API
+- serve static assets from notebooks
+
+The general URL for REST calls is one of
+
+```
+/notebook.R/<notebook-id>[/<version>][?<query-string>]
+/notebook.R/<user>/<notebook-name>[.self/<path-info>][?<query-string>]
+```
+
+for static asset access it is
+
+```
+/notebook.R/<notebook-id>[/<version>]/<asset-name>
+/notebook.R/<user>/<notebook-name>/<asset-name>
+```
+
+Where `<notebook>` is a 20-character lowercase hex id of the notebook and `<version>` is a 40-character hex id of the version.
+
+### Notebooks as REST calls
+
 Notebooks called via `notebook.R` are evaluated (R cells only!) and the result has to be a function. That function is then called with the following arguments:
 
 mandatory:
