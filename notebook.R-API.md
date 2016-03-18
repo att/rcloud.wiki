@@ -6,7 +6,7 @@ The general URL for REST calls is one of
 
 ```
 /notebook.R/<notebook-id>[/<version>][?<query-string>]
-/notebook.R/<user>/<notebook-name>[.self/<path-info>][?<query-string>]
+/notebook.R/<user>/<notebook-name>[/.self<path-info>][?<query-string>]
 ```
 
 for static asset access it is
