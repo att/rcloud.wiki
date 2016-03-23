@@ -25,6 +25,7 @@ Notebooks called via `notebook.R` are evaluated (R cells only!) and the result h
 mandatory:
 - `notebook` argument is set to the notebook ID
 - the full path piece of the url is passed as `.url` (sorry for the misnomer)
+- `.headers` character vector containing the request headers (_since RCloud 1.6_)
 
 optional:
 - `.version` is passed if a particular notebook version was requested
