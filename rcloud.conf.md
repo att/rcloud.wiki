@@ -25,6 +25,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `http.static.nocache`: logical (`yes` or `TRUE` vs anything else), if enabled `Cache-control: no-cache` HTTP header is added for static content disallowing proxies and browsers to cache content. The default for RCloud 1.3-1.3.2 was `yes`, for all other versions is `no`. _(since RCloud 1.3.3)_
 * `rcloud.languages`: list of packages (comma separated, spaces allowed) that will be loaded at RCloud start to provide languages for the cells. More information about RCloud language extensions [[on the wiki page|RCloud-Language-extensions]]
 * `rcloud.alluser.addons`: list of packages that will be loaded at the start of each session, usually to provide [[UI extensions|RCloud-UI-Extensions]]. ([[Formerly rcs.system.config.addons|RCloud-UI-Extensions#configuration-change]].)
+* `use.gist.user.home`: if set to `yes` then the gist username is used as the home for the user. This is can be used in cases where there is no execution authentication, but there is notebook authentication and a desire to keep homes of those users separate. _(since RCloud 1.5.3)_
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
