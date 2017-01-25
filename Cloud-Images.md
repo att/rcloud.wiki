@@ -19,4 +19,6 @@ Edit `/data/rcloud/conf/rcloud.conf` - change the line `Cookie.domain:` to your 
 
 If you don't do that, you'll be spinning between `login.R` and `edit.html` forever since the cookies will never be set properly.
 
+The RCloud service is bound to port `8080`, so make sure you bind a floating IP and expose that port. You log into the instance the via `http://ip-address:8080/login.R`
+
 You may also want to edit `/etc/hosts` to include your internal IP and name such that the hostname resolves locally, otherwise you may experience excessive lag for some operations as the system is trying to resolve the local hostname.
