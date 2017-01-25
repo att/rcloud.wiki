@@ -7,8 +7,8 @@ We are providing a few "batteries-included" images of various RCloud setups.
 **Format:** QCOW2 bare (tested and created using OpenStack)
 
 * `rcloud-1.8-dev-base.qcow2` - minimal setup - RCloud with Redis and SKS; gitgist back-end (local), no authentication, running as `ubuntu`. Note that this is should be used for testing only as users accessing RCloud have super-user powers (=root) - so do NOT deploy this image publicly.
-* `rcloud-1.8-dev-rcu.qcow2` - same as above but RCloud running as a separate user `rcloud` so it doesn't have super-user powers.
-* `rcloud-1.8-dev-rcu-proxy.qcow2` - same as above, but proxified setup with compute-separation. All Rcloud services (proxy, scripts and QAP) are running as the user `rcloud`.
+* [rcloud-1.8-dev-rcu.qcow2](http://rcloud.social/cloud-images/rcloud-1.8-dev-rcu.qcow2) - same as above but RCloud running as a separate user `rcloud` so it doesn't have super-user powers.
+* [rcloud-1.8-dev-rcu-proxy.qcow2.bz2](http://rcloud.social/cloud-images/rcloud-1.8-dev-rcu-proxy.qcow2.bz2) - same as above, but proxified setup with compute-separation. All RCloud services (proxy, scripts and QAP) are running as the user `rcloud`.
 
 All above are setup with `init.d` script to start all services automatically, but you still have to edit the configuration as follows:
 
