@@ -1,5 +1,3 @@
-Just odd notes on obscure issues encountered during deployment
-
 ## Local VMs
 
 Please see the [Cloud Images](https://github.com/att/rcloud/wiki/Cloud-Images) Wiki page for the list of images available. If you intend to deploy a local instance (without GitHub), you can use one of the images above but add following directives to `rcloud.conf`:
