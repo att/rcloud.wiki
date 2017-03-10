@@ -13,6 +13,8 @@ and make sure permissions leading to `/data/rcloud/data/gists` are sufficient:
     sudo chgrp -R rcloud /data/rcloud/data
     sudo chmod -R g+rwx /data/rcloud/data
 
+### Multiple local users
+
 If you want to support multiple users in the instance, you will have to run the QAP service as root and enable PAM authentication. To do that, make sure SessionKeyServer has been compiled with PAM support and then in `rcloud.conf` use:
 
     Exec.auth: pam
@@ -25,6 +27,11 @@ In order to run the QAP service as `root` edit `/data/rcloud/services/rcloud-qap
 with
 
     exec /data/rcloud/services/rcloud-start
+
+Again, adjust the permissions of the `gist` directory:
+
+    sudo chmod a+rx /data/rcloud/data
+    sudo chmod 0777 /data/rcloud/data/gists
 
 Finally, run
 
