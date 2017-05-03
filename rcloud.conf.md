@@ -37,7 +37,10 @@ Different back-ends have different options that can be used. The following setti
 * `github.client.secret`: client secret (mandatory!)
 * `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
 * `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
-* `github.user.whitelist`: if set, only users in this list (`,` separated, no spaces) will be allowed to login
+* `github.user.whitelist`: optional, if set, only users in this list (`,` separated, no spaces) will be allowed to login
+* `github.auth`: optional, if set to `exec.token` then the back-end is expected to use the same execution token
+as RCloud itself (instead of storing a separate token). This is useful for using our gist service server instead of GitHub. _(since RCloud 1.8)_
+* `github.auth.forward`: optional, URL to use as target for pass-through authentication when `github.auth: exec.token` is used. It is typically `https://your-rcloud-host-name/login_successful.R` to use RCloud built-in target. _(since RCloud 1.8)_
 
 The `gitgist` backend uses the following settings::
 
