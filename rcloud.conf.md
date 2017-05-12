@@ -35,8 +35,9 @@ Different back-ends have different options that can be used. The following setti
 
 * `github.client.id`: client ID (mandatory!)
 * `github.client.secret`: client secret (mandatory!)
-* `github.base.url`: GitHub base URL (defaults to `https://github.com/`)
-* `github.api.url`: GitHub API URL (defaults to `https://api.github.com/`)
+* `github.base.url`: GitHub base URL, used for OAUTH if `github.auth.forward` is not set, and used for **Open in GitHub** with `/gist` if `github.gist.url` is not set. Prior to RCloud 1.8, this defaults to `https://github.com/`; no default in 1.8+.
+* `github.gist.url`: URL for **Open in GitHub**. In RCloud 1.8+, if neither `github.base.url` nor `github.gist.url` is set, **Open in GitHub** will be disabled.
+* `github.api.url`: GitHub API URL. Prior to RCloud 1.8, defaults to `https://api.github.com/`; not default in 1.8+.
 * `github.user.whitelist`: optional, if set, only users in this list (`,` separated, no spaces) will be allowed to login
 * `github.auth`: optional, if set to `exec.token` then the back-end is expected to use the same execution token
 as RCloud itself (instead of storing a separate token). This is useful for using our gist service server instead of GitHub. _(since RCloud 1.8)_
