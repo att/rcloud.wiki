@@ -31,7 +31,7 @@ When migrating an existing GitHub Enterprise installation, use the following pro
     ```perl scripts/migrate-ghe2gists.pl /shared/ghe/backup/current /data/rcloud/data/gist-service```
     Note that this step can take quite a while depending on the disk speed and number of gists that need to be migrated (~30k notebooks at 4Gb take ~45min on a fast RAID array).
  8. if you have users using private keys you will have to migrate them between authentication methods, because SKS stores keys separate for each method. Note that this can be done at any point as it is independent of the Gist back-end.
-    1. update to latest SKS sources(typically by running `git pull` in `/data/rcloud/services/SessionKeyServer` and run `make CopyKeys.jar` in the `SessionKeyServer` directory to create key migration tool
+    1. update to latest SKS sources (typically by running `git pull` in `/data/rcloud/services/SessionKeyServer`) and run `make CopyKeys.jar` in the `SessionKeyServer` directory to create key migration tool
     2. stop SessionKeyServer. All actions below have to be performed as the same used that is normally running SKS.
     3. determine which RCloud execution authentication method is used in your installation, e.g. `auth/pam` if you use PAM
     4. run `java -jar CopyKeys.jar -d key.db stored auth/pam` where the last argument is your RCloud execution authentication method
