@@ -23,7 +23,7 @@ When migrating an existing GitHub Enterprise installation, use the following pro
 
  1. upgrade to RCloud 1.8
  2. install github_0.9.9 package (`install.packages("github",,"http://rforge.net")`)
- 3. install Java and RCloud Gist Service JAR on the machine/VM that you will be using for the service. The default port is 13020 so make sure it is accessible from RCloud compute nodes. Unlike GH installations it doesn't need to be client-visible as it only provides API access. Finally, make sure it can reach the SessionKeyServer instances you have (typically on port 4301).
+ 3. install Java on the machine/VM that you will be using for the Gist Service. The default port is 13020 so make sure it is accessible from RCloud compute nodes. Unlike GH installations it doesn't need to be client-visible as it only provides API access. Finally, make sure it can reach the SessionKeyServer instances you have (typically on port 4301).
  4. set GitHub into mainenance mode
  5. create a backup using GHE backup utilities, preferably from the Gist Service machine
  6. create destination directory for the Gist Service. A typical choice is `/data/rcloud/data/gist-service` for standard RCloud installations, but it can be any directory.
