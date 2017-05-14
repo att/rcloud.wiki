@@ -36,4 +36,26 @@ When migrating an existing GitHub Enterprise installation, use the following pro
     3. determine which RCloud execution authentication method is used in your installation, e.g. `auth/pam` if you use PAM
     4. run `java -jar CopyKeys.jar -d key.db stored auth/pam` where the last argument is your RCloud execution authentication method
     5. start SessionKeyServer
- 9. 
+ 9. Download the Gist Service (currently https://github.com/MangoTheCat/rcloud-gist-services) - although you can build it yourself, pre-made binary JAR with configuration is available at https://github.com/att/rcloud/releases/download/rcloud-gist-service-0.3.1-rc/rcloud-gist-service-0.3.1.tar.gz
+ 10. Edit `application.yml` to match your setup. The sample is setup to use `/data/rcloud` locations and local SKS. Typically you will want to check `gists:` section, in particular `root:` which should match the directory you used above and `keyservers:` section which should list all SKS instances that will be using this service. The names in the list should match the `github.client.id` as defined in `rcloud.conf` of each instance or `default` which is used for all unknown client ids. You can enable SSL if you wish (uses the same JKS format as SKS itself) and also check the location of the log file.
+ 11. Start the service `java -jar rcloud-gist-service-0.3.1.jar`
+
+The final step is to configure RCloud to use the new service and restart. Example entries for `rcloud.conf`:
+
+```
+github.client.id: default
+github.client.secret: X
+github.api.url: https://rcloud.research.att.com:13020/
+github.auth.forward: https://rcloud.research.att.com/login_successful.R
+github.auth: exec.token
+rational.githubgist: true
+```
+
+In detail, `github.auth.forward` must point to the `login_successful.R` entry of your instance - the same you used when registering GitHub application. The `github.client.id` can be an arbitrary name, but if you use multiple RCloud instances against one service they must have distinct names and those names must have corresponding entries the `keyservers:` section. Note that `github.client.secret` must be set to some value although it is not actually used. `github.api.url:` must be set to the gist service URL. Finally, `github.auth:` tells RCloud to not use OAuth but instead use the token as execution token and `rational.githubgist:` disables work-arounds for GitHub-specific idiosyncrasies (race conditions in the API, inability to self-fork/bi-fork etc.). Restart RCloud (`rcloud-qap` and `rcloud-script` services).
+
+### Troubleshooting
+
+If you get 415 errors (invalid content) on writes then you have not upgraded the github package to 0.9.9. 
+
+If RCloud is complaining on connect that it cannot use read-only gist backend in the main section, then it's likely that you are missing at last one of the entries above - don't forget to include both `github.client.id:` and `github.client.secret:` even though the secret is actually verified.
+
