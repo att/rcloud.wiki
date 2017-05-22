@@ -47,6 +47,15 @@ The `gitgist` backend uses the following settings::
 
 * `gist.git.root`: path to the GIT storage root (mandatory, typically `${ROOT}/data/gists`)
 
+The search is implemented using SOLR. The following options are related to the search:
+
+* `solr.url`: defines the URL for the SOLR instance. If not set, the search feature is not available.
+* `solr.auth.user`, `solr.auth.pwd`: user/password for SOLR requests if authentication is required (optional).
+* `solr.post.method` allows to change the way SOLR POST update requests are issued. It can have one of the values `async` (default in RCloud 1.8: asynchronous, internal httr), `sync` (synchronous, internal httr - used in RCloud 1.7) or `curl` (asynchronous external `curl` command). Generally, `sync` is the safest but can have impact on user experience if the SOLR instance takes longer to respond. `async` works best on most systems except for RedHat which has a bug in ssl which prevents it from working with SSL-secured SOLR instances - in that case `curl` is an alternative.  _(since RCloud 1.8)_
+* `solr.curl.cmd`: if `solr.post.method` is set to `curl` then this can be used to change the default invocation
+  of `curl`, i.e., can be changed to a full path or even add non-standard options to CURL. _(since RCloud 1.8)_
+
+
 A couple of options are wildcarded, controlling multiple start-up options:
 
 * `rcs.system.*` sets key/value pairs to the [[RCS]] tree `.allusers/system/*` when RCloud is started up.
