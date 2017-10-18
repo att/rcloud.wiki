@@ -56,7 +56,7 @@ The search is implemented using SOLR. The following options are related to the s
   of `curl`, i.e., can be changed to a full path or even add non-standard options to CURL. _(since RCloud 1.8)_
 
 
-A couple of options are wildcarded, controlling multiple start-up options:
+<a id=wildcard></a>A couple of options are wildcarded, controlling multiple start-up options:
 
 * `rcs.system.*` sets key/value pairs to the [[RCS]] tree `.allusers/system/*` when RCloud is started up. See `.allusers` in [the RCS wiki page](RCS#user-content-user-state-and-options) for useful settings in that tree.
   
