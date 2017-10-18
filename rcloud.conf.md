@@ -58,7 +58,8 @@ The search is implemented using SOLR. The following options are related to the s
 
 A couple of options are wildcarded, controlling multiple start-up options:
 
-* `rcs.system.*` sets key/value pairs to the [[RCS]] tree `.allusers/system/*` when RCloud is started up.
+* `rcs.system.*` sets key/value pairs to the [[RCS]] tree `.allusers/system/*` when RCloud is started up. See `.allusers` in [the RCS wiki page](RCS#user-content-user-state-and-options) for useful settings in that tree.
+  
 * `rcloud.menu.*` adds menu items to the right area of the navbar when the user interface loads - see the [Navbar Menus Extension Point](https://github.com/att/rcloud/wiki/RCloud-UI-Extensions#navbar-menus) for more information.
 
 Other:
