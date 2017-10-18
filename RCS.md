@@ -50,7 +50,7 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
    * `<user>/system/config/skip-addons` - vector of RCloud packages **not** to load for this user (Disable Extensions in Settings Panel)
    * `show-command-prompt`, `show-terse-dates`, `show-cell-numbers`, `new-notebook-prefix` - also available through Settings Panel
    * `autosave-timeout` - number of seconds to save after; set to 0 or negative to disable autosave
- * `.allusers/system/config/*` - options for all users. Can be set in [rcloud.conf using `rcs.system.config`
+ * `.allusers/system/config/*` - options for all users. Can be set in [rcloud.conf using `rcs.system.config.*`](rcloud.conf#wildcard)
    * `.allusers/system/config/featured_users` - vector of users to populate RCloud Sample Notebooks
 
 #### Sessions
