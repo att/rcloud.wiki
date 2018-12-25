@@ -7,7 +7,7 @@ Because I always forget something...
 3. Update `Version` in `rcloud.support/DESCRIPTION`
 3. Update `VERSION` in the develop branch to the next release version +'-devel'
 4. Fix, fix...
-4. Check in artifacts
+4. **Check in artifacts**
 5. `git flow release finish N.N`  (or `git flow hotfix finish N.N`)
 6. `git push` from `master` and `develop`
 7. `git push --tags`
