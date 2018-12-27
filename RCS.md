@@ -37,6 +37,8 @@ Usernames may not start with a dot (`.`) to not cause ambiguity between domains 
  * `.notebook/<notebook-id>/last_commit` - last modified timestamp
  * `.notebook/<notebook-id>/visible` - boolean, whether other users can see the notebook in `All Notebooks`
  * `.notebook/<notebook-id>/cryptgroup` - protection group (id) of the notebook
+ * `.notebook/<notebook-id>/pull-changes-by` - method and notebook id of last notebook pulled into this one
+ * `.notebook/<notebook-id>/merge-changes-by` - method and notebook id of last notebook merged into this one
 
 #### User state and options
  * `<user>/system/config/current/` - current open notebook
