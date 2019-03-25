@@ -34,7 +34,16 @@ optional:
 - cookies are parsed into the `.cookies` argument
 - dynamic paths beyond`.self` are passed as a `.path.info` argument (character vector)
 
-Probably the most trivial notebook to show what's passed:
+The result of the notebook is whatever object has been returned by `rcloud.call.notebook()`, i.e. the result of the last R cell. It can be one of:
+
+* a `WebResult` object (see [WebResult() documentation](http://rforge.net/doc/packages/FastRWeb/WebResult.html))
+* any other object that will be coerced to WebResult via `as.WebResult()` (e.g., `WebPlot`). The default handling for objects is to turn them into character vectors and pass as `html`.
+
+_NOTE_: currently, if the notebook does not return a function, it can be of the form `list(payload[, content-type[, headers[, status code]]])` which will be passed through (see R HTTP API documentation). All other cases will lead to a 500 error.
+
+#### Examples of input
+
+Probably the most trivial notebook to show what is passed into the function:
 
 ```r
 function(...) WebResult("html", paste(capture.output(str(list(...))),
