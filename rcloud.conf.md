@@ -27,6 +27,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `rcloud.alluser.addons`: list of packages that will be loaded at the start of each session, usually to provide [[UI extensions|RCloud-UI-Extensions]]. ([[Formerly rcs.system.config.addons|RCloud-UI-Extensions#configuration-change]].)
 * `use.gist.user.home`: if set to `yes` then the gist username is used as the home for the user. This is can be used in cases where there is no execution authentication, but there is notebook authentication and a desire to keep homes of those users separate. _(since RCloud 1.5.3)_
 * `support.email`: if set, collapsed stack traces in the session pane and fatal error dialog will include a "email error" link which starts an email (using a `mailto:` link) including the full stack trace
+* `rcloud.proxy.headers.passthrough`: comma separated list of headers that `proxy.R` will pass through in the response. _(since RCloud 2.0.1)_
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
