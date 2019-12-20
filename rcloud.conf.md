@@ -28,6 +28,8 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `use.gist.user.home`: if set to `yes` then the gist username is used as the home for the user. This is can be used in cases where there is no execution authentication, but there is notebook authentication and a desire to keep homes of those users separate. _(since RCloud 1.5.3)_
 * `support.email`: if set, collapsed stack traces in the session pane and fatal error dialog will include a "email error" link which starts an email (using a `mailto:` link) including the full stack trace
 * `rcloud.proxy.headers.passthrough`: comma separated list of headers that `proxy.R` will pass through in the response. _(since RCloud 2.0.1)_
+* `authfail.page`: URL (can be relative) to content to show when authentication with credentials fails. The actual URL used may include appended `?redirect=...` if the authentication was performed in response to accessing some content in RCloud. If not set, a simple text message is shown instead. _(since RCloud 2.2)_
+* `tokenfail.page`: see `authfail.page` except this one is used if a token cannot be validated by `login_successful.R` in response to what should be a successful login (i.e., authentication succeeded, but the cookie token doesn't work - very rare condition). _(since RCloud 2.2)_
 
 The following settings establish link to the notebook store on GitHub and/or other content:
 
