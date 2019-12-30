@@ -10,7 +10,7 @@ RCloud is configured using a few configuration files: `rserve.conf` for the Rser
 * `Exec.anon.user:` if set, anonymous users (i.e. those without GitHub credentials) will be allowed in `Exec.auth` mode and will switch to the given execution user. If `Exec.auth` is enabled and this option is not set, then anonymous access is denied.
 * `Exec.token.renewal.time:` if set, integer, specifies the interval (in seconds) after which RCloud will request renewal of the execution token, invalidating the previous one in the process (to avoid abuse of excessive token lifetime). _(since RCloud 1.3)_
 * `Http.User:` user-id to switch to when serving HTTP/HTTPS requests through `Rserve`. Again, only meaningful when `Rserve` is run with elevated privileges.
-* `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. The referenced page should take a `?redirect=` query parameter to enable returning to the current page after login. Defaults to `/welcome.html`
+* `Welcome.page:` URL (can be relative) to the file that will be used to request execution authentication. The referenced page should take a `?redirect=` query parameter to enable returning to the current page after login. Defaults to `/rcloud.html` since RCloud 2.2, in previous versions the default was `/welcome.html`
 * `Welcome.info:` a string that will be appended to welcome info line on login, it will be interpreted as if passed to `echo` on a shell (i.e., supports backticks and shell variable expansion). Defaults to an empty string. _(since RCloud 1.7)_
 * `Goodbye.page:` URL (can be relative) that will be loaded after RCloud logout. Defaults to `/goodbye.R`
 * `Preload.Data:` comma separated list of RData files to load on startup
