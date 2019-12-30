@@ -70,7 +70,7 @@ Other:
 
 * `python.extra.libs`: colon-separated list of paths to append to `sys.path` in the Python engine (only used if Python support is enabled; _since RCloud 1.2_)
 
-The `rcloud.jupyter` package has its own set of options including `rcloud.jupyter.python.path` (path to the python executable), `rcloud.jupyter.python.extra.libs`, `rcloud.jupyter.cell.exec.timeout`, `rcloud.jupyter.kernel.startup.timeout`, `rcloud.jupyter.language.mapping.config` and `rcloud.jupyter.connection_dir.path` - see https://github.com/att/rcloud/tree/develop/rcloud.packages/rcloud.jupyter for details.
+The `rcloud.jupyter` package has its own set of options including `rcloud.jupyter.python.path` (path to the python executable), `rcloud.jupyter.python.extra.libs`, `rcloud.jupyter.cell.exec.timeout`, `rcloud.jupyter.kernel.startup.timeout`, `rcloud.jupyter.language.mapping.config` and `rcloud.jupyter.connection_dir.path` - see [rcloud.jupyter](https://github.com/att/rcloud/tree/develop/rcloud.packages/rcloud.jupyter) for details.
 
 
 ### Sections
