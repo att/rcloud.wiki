@@ -1,4 +1,4 @@
-We use [git flow](https://nvie.com/posts/a-successful-git-branching-model/) in order to handle development and stable releases at the same time. You don't need to install [git-flow (AVH Edition)](https://github.com/petervanderdoes/gitflow-avh) to follow this model, but the extension is useful.
+We use [git flow](https://nvie.com/posts/a-successful-git-branching-model/) in order to handle development branches and stable releases at the same time. You don't need to install [git-flow (AVH Edition)](https://github.com/petervanderdoes/gitflow-avh) to follow this model, but the extension is useful.
 
 1. Update `NEWS.md`
 1. Check if `scripts/bootstrapR.sh` works, also with `--mk-dist`
