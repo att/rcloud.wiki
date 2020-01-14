@@ -1,3 +1,5 @@
+We use [git flow](https://nvie.com/posts/a-successful-git-branching-model/) in order to handle development and stable releases at the same time. See [git-flow (AVH Edition)](https://github.com/petervanderdoes/gitflow-avh) for installation instructions
+
 1. Update `NEWS.md`
 1. Check if `scripts/bootstrapR.sh` works, also with `--mk-dist`
 2. `git flow release start N.N`  (or `git flow hotfix start N.N`). We typically use `N.N` for major releases and `N.N.N` for patches
