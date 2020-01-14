@@ -1,5 +1,3 @@
-Because I always forget something...
-
 1. Update `NEWS.md`
 1. Check if `scripts/bootstrapR.sh` works, also with `--mk-dist`
 2. `git flow release start N.N`  (or `git flow hotfix start N.N`). We typically use `N.N` for major releases and `N.N.N` for patches
