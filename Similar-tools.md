@@ -4,8 +4,8 @@ For interactive collaborative editing / exploration:
 * [Beaker Notebook](http://beakernotebook.com/)
 * https://www.sharelatex.com/ it does not seem to be open-source, so there is no way to make use of his editor environment
 * [rpubs](http://rpubs.com)
-* [bl.ocks](http://bl.ocks.org) and [Building Blocks](http://blockbuilder.org/)
-* [jsfiddle](http://jsfiddle.net), 
+* [bl.ocks](http://bl.ocks.org) and [blockbuilder](http://blockbuilder.org/)
+* [jsfiddle](http://jsfiddle.net)
 
 For interactive web charts using R (these aren't so exploratory though):
 * [rCharts](http://ramnathv.github.io/rCharts/)
