@@ -17,10 +17,11 @@ If you're using user switching, you need to start RCloud with `sudo conf/start`
 [Session Key Server](https://github.com/s-u/SessionKeyServer) allows user switching by confirming the username and password on the target machine using PAM Unix authentication, or via various other authentication protocols.
 
 ```
-Evaluation error: Error in function (type, msg, asError = TRUE) : server certificate verification failed. CAfile: /data/rcloud/conf/xxxx.crt CRLfile: none
+Evaluation error: Error in function (type, msg, asError = TRUE) : server certificate verification failed.
+CAfile: /data/rcloud/conf/xxxx.crt CRLfile: none
 ```
 
-This could mean that the cert used by SKS is expired or invalid. Check that the `xxx.jks` file referenced by SKS is up-to-date with the cert used by nginx, and if necessary, generate it from the `xxx.crt`:
+This could mean that the cert used by SKS is expired or invalid (not the one in the error message!) Check that the `xxx.jks` file referenced by SKS is up-to-date with the cert used by nginx, and if necessary, generate it from the `xxx.crt`:
 
 ```
 #make p12 file from new cert
