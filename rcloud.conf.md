@@ -46,7 +46,7 @@ Different back-ends have different options that can be used. The following setti
 * `github.auth`: optional, if set to `exec.token` then the back-end is expected to use the same execution token
 as RCloud itself (instead of storing a separate token). This is useful for using our gist service server instead of GitHub. _(since RCloud 1.8)_
 * `github.auth.forward`: optional, URL to use as target for pass-through authentication when `github.auth: exec.token` is used. It is typically `https://your-rcloud-host-name/login_successful.R` to use RCloud built-in target. _(since RCloud 1.8)_
-* `github.use.basic.auth`: in 2020, github.com deprecated use of query string parameters in favor of HTTP Basic Authentication. If you are getting warnings, set this flag to `true`.
+* `github.use.query.token`: in 2020, github.com deprecated use of query string parameters in favor HTTP headers. If you are getting warning emails from GitHub, set this flag to `false`. Defaults to `true` for compatibility with rcloud-gist-services.
 
 The `gitgist` backend uses the following settings::
 
