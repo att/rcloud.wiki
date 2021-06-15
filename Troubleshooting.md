@@ -4,6 +4,10 @@
 
 This may be because the cookie domain does not match up, so RCloud does not know where to find your authorization token. Try setting `Host:` in your [rcloud.conf](https://github.com/att/rcloud/wiki/rcloud.conf).
 
+### Error messages in login.R
+
+* `R aborted on the request` - R 3.6.0 needs later Rserve - see and [att/rcloud#267(https://github.com/att/rcloud/issues/2675)
+
 ## With User Switching
 
 ### Error in unixtools::set.user(exec.usr) : failed to set gid (65534) from passwd for user nobody
