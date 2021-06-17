@@ -6,7 +6,9 @@ This may be because the cookie domain does not match up, so RCloud does not know
 
 ### Error messages in login.R
 
-* `R aborted on the request` - R 3.6.0 needs later Rserve - see [s-u/Rserve#131](https://github.com/s-u/Rserve/issues/131) and [att/rcloud#267](https://github.com/att/rcloud/issues/2675). Install latest with `install.packages('Rserve',,'http://rforge.net')`
+* `R aborted on the request` - This means that the script process is failing for some reason. Look at the output of the script process to determine the cause. Some possible causes are:
+  * The compute node can't reach the metadata (RCS) server - check that it has the right address.
+  * R 3.6.0 needs later Rserve - see [s-u/Rserve#131](https://github.com/s-u/Rserve/issues/131) and [att/rcloud#267](https://github.com/att/rcloud/issues/2675). Install latest with `install.packages('Rserve',,'http://rforge.net')`
 
 ## With User Switching
 
