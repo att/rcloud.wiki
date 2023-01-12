@@ -47,3 +47,60 @@ despite the fact that the user is actually correct and known. The full explanati
 
     sudo usermod -a -G shadow ubuntu
 
+## Use `nginx` reverse proxy
+
+For highly scalable deployments it is advisable to use `nginx` as reverse-proxy for load-balancing in front of a pool of RCloud compute instances. This is an example configuration:
+
+```
+# enable websocket upgrades
+map $http_upgrade $connection_upgrade {
+    	default	upgrade;
+	''	close;
+}
+
+upstream rcloud_servers {
+    # least_conn is load balancing based on selecting a server from the pool which has the
+    # least active sessions from nginx. Default is round robin.
+    least_conn;
+
+    # List all of the rcloud server pool machines/VMs in the format
+    # server <FQDN>:<PORT>;
+    # For automatic scaling use externally managed file:
+    include /etc/rcloud-servers;
+}
+
+server {
+        ## put your basic server details here ... (protocols, ports, etc.)
+
+	location / {
+		try_files $uri $uri/ @proxy;
+	}
+
+	location @proxy {
+		proxy_pass		http://rcloud_servers;
+		proxy_set_header	X-Real-IP  $remote_addr;
+
+		# allow connection upgrade to WebSockets
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+
+		# we may serve long-running queries,
+		# so we set this really high
+		proxy_read_timeout 30m;
+	}
+}
+```
+
+The above assumes you have a file `/etc/rcloud-servers` which lists all currently available compute instances, e.g.:
+
+```
+server 10.2.0.2:8080;
+server 10.2.0.3:8080;
+```
+
+This list can be automatically managed, e.g., the forward proxy has support for `srvmgr` (see `forward -S <host>[:<port>]` option) which adds instances when `forward` is started and removes them when they shut down. Thus when a compute VM is started it automatically registers with the RCloud instance and later removes itself form the list when shut down.
+
+If only simple setup is required, you can just the servers directly in the `nginx` config file.
+
+Optionally, you can have the `root` point to the `rcloud/htdocs` directory in which can `nginx` will serve static content directly instead of asking the RCloud `forward` proxy.
