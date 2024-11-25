@@ -56,9 +56,9 @@ despite the fact that the user is actually correct and known. The full explanati
 add the following section at the top:
 
     [Service]
-    ReadWriteDirectories=-/data/redis
+    ReadWriteDirectories=/data/redis
 
-(yes, that is a dash before the path, believe it or not). Then reload and restart the service:
+Then reload and restart the service:
 
     systemctl daemon-reload
     systemctl restart redis-server
