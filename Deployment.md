@@ -47,6 +47,24 @@ despite the fact that the user is actually correct and known. The full explanati
 
     sudo usermod -a -G shadow ubuntu
 
+## System redis
+
+`redis` (`valkey` or `redict`) can be run directly in the services directory, or it is possible to use the system-managed service. However, modern Linux distributions run the `redis-server` service in a sandbox, so it is important to adjust the service settings when changing the data directory. For example, if using `/data/redis` then the following steps are required:
+
+    systemctl edit redis-server
+
+add the following section at the top:
+
+    [Service]
+    ReadWriteDirectories=-/data/redis
+
+(yes, that is a dash before the path, believe it or not). Then reload and restart the service:
+
+    systemctl daemon-reload
+    systemctl restart redis-server
+
+Note that incorrect settings lead to silent failures: the redis service will work for some time, but will start issuing errors when it finds out that the dump cannot be saved. This may manifest itself by wrong star counts or that new notebooks are not visible after reload (they can still be loaded by their ID).
+
 ## Use `nginx` reverse proxy
 
 For highly scalable deployments it is advisable to use `nginx` as reverse-proxy for load-balancing in front of a pool of RCloud compute instances. This is an example configuration:
